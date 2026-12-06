@@ -181,14 +181,12 @@ h2 + .note { margin: -12px 0 20px; }
 .founder { display: grid; gap: 18px; align-content: start; }
 .founder-photo { margin: 0; }
 .founder-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
-.founder-photo figcaption { margin-top: 8px; font-size: .9rem; line-height: 1.35; }
-.founder-photo figcaption b, .founder-photo figcaption span { display: block; }
-.founder-photo figcaption span { color: var(--muted); }
 .about dt { font-weight: 700; margin-top: 12px; }
 .about dt:first-child { margin-top: 0; }
 .about dd { margin: 2px 0 0; color: var(--muted); }
 .about dd a { color: inherit; text-underline-offset: 3px; }
 .about .profile { margin-top: 14px; }
+.about .founder-name { color: var(--text); font-weight: 600; }
 
 .contact { background: var(--band); color: var(--on-band); border-top: 1px solid var(--band-edge); text-align: center; padding: clamp(48px, 7vw, 80px) 0; }
 .contact h2 { margin-bottom: 12px; }

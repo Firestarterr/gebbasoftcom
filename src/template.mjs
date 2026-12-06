@@ -336,9 +336,10 @@ ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
     <div class="founder">
       <figure class="founder-photo">
         <img src="${root}assets/founder.jpg" alt="${esc(ui.founderPhotoAlt[lang])}" width="448" height="560" loading="lazy" decoding="async">
-        <figcaption><b>${esc(site.founder)}</b><span>${t(ui.founderRole)}</span></figcaption>
       </figure>
       <dl>
+        <dt>${t(ui.founderRole)}</dt>
+        <dd class="founder-name">${esc(site.founder)}</dd>
         <dt>${t(ui.founded)}</dt>
         <dd>${site.founded}</dd>
         <dt>${t(ui.basedIn)}</dt>
