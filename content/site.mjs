@@ -13,13 +13,18 @@ export const site = {
 };
 
 export const meta = {
+  // Search results show these: say what the company does, in the words people search for.
   title: {
-    en: 'Gebbasoft | Get your company ready for AI',
-    tr: 'Gebbasoft | Şirketinizi yapay zekâya hazırlayın',
+    en: 'AI readiness and software engineering consultancy | Gebbasoft',
+    tr: 'Yapay zekâ hazırlığı ve yazılım danışmanlığı | Gebbasoft',
   },
   description: {
-    en: 'Gebbasoft is an AI-enabled software company in Istanbul. We find where AI will pay off, get your systems, data and teams ready, and build it with you.',
-    tr: 'Gebbasoft, İstanbul merkezli, yapay zekâyı günlük işinde kullanan bir yazılım şirketidir. Yapay zekânın nerede karşılık vereceğini bulur, sistemlerinizi, verinizi ve ekiplerinizi hazırlar, sizinle birlikte hayata geçiririz.',
+    en: 'Gebbasoft is an AI-enabled software company in Istanbul: AI readiness, application modernisation, database performance and cloud delivery, built with your team.',
+    tr: 'Gebbasoft, İstanbul merkezli bir yazılım şirketidir: yapay zekâ hazırlığı, uygulama modernizasyonu, veritabanı performansı ve bulut teslimatı, ekibinizle birlikte.',
+  },
+  imageAlt: {
+    en: 'The Gebbasoft logo, a stylised insect under the company name, on a glass office wall',
+    tr: 'Cam bir ofis duvarında Gebbasoft logosu: şirket adının altında stilize bir böcek',
   },
 };
 

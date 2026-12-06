@@ -1,5 +1,6 @@
 // Builds the static site into dist/. No dependencies.
 
+import { execFileSync } from 'node:child_process';
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import * as siteContent from './content/site.mjs';
@@ -43,10 +44,16 @@ await writeFile(`${dist}404.html`, renderNotFound());
 
 const { url } = siteContent.site;
 await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${url}/sitemap.xml\n`);
+// The date of the last commit is when the content last changed; fall back to today outside a git checkout.
+let lastmod = new Date().toISOString().slice(0, 10);
+try {
+  lastmod = execFileSync('git', ['log', '-1', '--format=%cs'], { cwd: here('./'), encoding: 'utf8' }).trim() || lastmod;
+} catch { /* not a git checkout */ }
+const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url}/${PATHS[l]}"/>`).join('\n');
 await writeFile(
   `${dist}sitemap.xml`,
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LANGS.map(
-    (lang) => `  <url><loc>${url}/${PATHS[lang]}</loc></url>`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${LANGS.map(
+    (lang) => `  <url>\n    <loc>${url}/${PATHS[lang]}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`,
   ).join('\n')}\n</urlset>\n`,
 );
 

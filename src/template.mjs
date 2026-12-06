@@ -5,6 +5,7 @@ import { work } from '../content/work.mjs';
 
 export const LANGS = ['en', 'tr'];
 export const PATHS = { en: '', tr: 'tr/' };
+const OG_LOCALE = { en: 'en_US', tr: 'tr_TR' };
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
@@ -133,17 +134,42 @@ export function renderPage(lang) {
   const pageUrl = `${site.url}/${PATHS[lang]}`;
   const mailto = `mailto:${esc(site.email)}`;
 
+  // Everything described here is also visible on the page: the company, its services and how to reach it.
   const structuredData = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: site.name,
-    url: site.url,
-    email: site.email,
-    logo: `${site.url}/assets/logo.png`,
-    foundingDate: String(site.founded),
-    knowsAbout: ['AI readiness', 'AI-assisted software engineering', 'SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades'],
-    founder: { '@type': 'Person', name: site.founder, sameAs: site.linkedin },
-    address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
+    '@graph': [
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${site.url}/#company`,
+        name: site.name,
+        url: site.url,
+        description: meta.description[lang],
+        email: site.email,
+        logo: { '@type': 'ImageObject', url: `${site.url}/assets/logo.png`, width: 900, height: 766 },
+        image: `${site.url}/assets/og.jpg`,
+        foundingDate: String(site.founded),
+        knowsAbout: ['AI readiness', 'AI-assisted software engineering', 'SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades'],
+        founder: { '@type': 'Person', name: site.founder, jobTitle: 'Founder', sameAs: site.linkedin },
+        address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
+        contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, availableLanguage: ['English', 'Turkish'] },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: ui.servicesTitle[lang],
+          itemListElement: services.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: s.title[lang], description: s.text[lang] },
+          })),
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${site.url}/#website`,
+        url: site.url,
+        name: site.name,
+        inLanguage: ['en', 'tr'],
+        publisher: { '@id': `${site.url}/#company` },
+      },
+    ],
   }).replace(/</g, '\\u003c');
 
   return `<!doctype html>
@@ -153,12 +179,23 @@ ${head({ lang, root, title: meta.title[lang], description: meta.description[lang
 <link rel="canonical" href="${pageUrl}">
 ${list(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${PATHS[l]}">`)}
 <link rel="alternate" hreflang="x-default" href="${site.url}/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:locale" content="${OG_LOCALE[lang]}">
+<meta property="og:locale:alternate" content="${OG_LOCALE[other]}">
 <meta property="og:url" content="${pageUrl}">
 <meta property="og:title" content="${t(meta.title)}">
 <meta property="og:description" content="${t(meta.description)}">
 <meta property="og:image" content="${site.url}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${t(meta.imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${t(meta.title)}">
+<meta name="twitter:description" content="${t(meta.description)}">
+<meta name="twitter:image" content="${site.url}/assets/og.jpg">
+<meta name="twitter:image:alt" content="${t(meta.imageAlt)}">
 <script type="application/ld+json">${structuredData}</script>
 </head>
 <body>

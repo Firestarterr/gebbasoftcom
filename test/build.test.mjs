@@ -81,6 +81,34 @@ test('an unconfirmed vulnerability count is never shown, and the AI section is t
   }
 });
 
+test('search basics: titles, descriptions, canonical, hreflang, social tags, structured data, sitemap', () => {
+  const titles = new Set();
+  for (const page of pages) {
+    const html = read(page);
+    const title = html.match(/<title>(.*?)<\/title>/s)[1];
+    titles.add(title);
+    assert.ok(title.length >= 30 && title.length <= 70, `${page}: title is ${title.length} characters`);
+    const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
+    assert.ok(description.length >= 80 && description.length <= 180, `${page}: description is ${description.length} characters`);
+    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${page}: exactly one h1`);
+    assert.match(html, /<link rel="canonical" href="https:\/\/gebbasoft\.com\//, `${page}: canonical`);
+    for (const lang of ['en', 'tr', 'x-default']) assert.match(html, new RegExp(`hreflang="${lang}"`), `${page}: hreflang ${lang}`);
+    for (const tag of ['og:site_name', 'og:locale', 'og:image:alt', 'twitter:title', 'twitter:image']) assert.ok(html.includes(tag), `${page}: ${tag}`);
+    assert.match(html, /property="og:image" content="https:\/\/gebbasoft\.com\/assets\/og\.jpg"/, `${page}: absolute og:image`);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    const company = graph.find((node) => node['@type'] === 'ProfessionalService');
+    assert.ok(company?.hasOfferCatalog.itemListElement.length >= 5, `${page}: services in structured data`);
+    assert.ok(graph.some((node) => node['@type'] === 'WebSite'), `${page}: WebSite in structured data`);
+  }
+  assert.equal(titles.size, pages.length, 'every page has its own title');
+  const sitemap = read('sitemap.xml');
+  for (const url of ['https://gebbasoft.com/', 'https://gebbasoft.com/tr/']) assert.ok(sitemap.includes(`<loc>${url}</loc>`), `sitemap lists ${url}`);
+  assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, 'sitemap has a last-modified date');
+  assert.match(sitemap, /hreflang="tr"/, 'sitemap links the language versions');
+  assert.match(read('404.html'), /noindex/, 'the 404 page stays out of search');
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/gebbasoft\.com\/sitemap\.xml/, 'robots.txt points to the sitemap');
+});
+
 test('private details and internal notes stay off the site', () => {
   for (const page of pages) {
     const html = read(page);
