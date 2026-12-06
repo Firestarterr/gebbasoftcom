@@ -99,6 +99,13 @@ test('search basics: titles, descriptions, canonical, hreflang, social tags, str
     const company = graph.find((node) => node['@type'] === 'ProfessionalService');
     assert.ok(company?.hasOfferCatalog.itemListElement.length >= 5, `${page}: services in structured data`);
     assert.ok(graph.some((node) => node['@type'] === 'WebSite'), `${page}: WebSite in structured data`);
+    // The owner wants searches for the brand and the founder's name to find this site (2026-12-06).
+    assert.ok(title.startsWith('Gebbasoft'), `${page}: the title starts with the brand`);
+    assert.ok(description.includes('Murat Can Sayılgan'), `${page}: the description names the founder`);
+    assert.ok(company.alternateName.includes('Gebba'), `${page}: company alias`);
+    const founder = graph.find((node) => node['@type'] === 'Person');
+    assert.ok(founder?.name === 'Murat Can Sayılgan' && founder.alternateName.includes('Murat Can Sayilgan'), `${page}: founder identity`);
+    assert.ok(founder.sameAs.some((url) => url.includes('linkedin.com/in/msayilgan')), `${page}: founder profile link`);
   }
   assert.equal(titles.size, pages.length, 'every page has its own title');
   const sitemap = read('sitemap.xml');

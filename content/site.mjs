@@ -5,6 +5,9 @@ export const site = {
   name: 'Gebbasoft',
   url: 'https://gebbasoft.com',
   founder: 'Murat Can Sayılgan',
+  // Other ways people write the company and founder names when they search; used in structured data only.
+  aliases: ['Gebba', 'Gebba Soft'],
+  founderAliases: ['Murat Can SAYILGAN', 'Murat Can Sayilgan', 'Murat Sayılgan'],
   founded: 2018,
   email: 'muratsayilgan@gebbasoft.com',
   linkedin: 'https://www.linkedin.com/in/msayilgan/',
@@ -15,12 +18,12 @@ export const site = {
 export const meta = {
   // Search results show these: say what the company does, in the words people search for.
   title: {
-    en: 'AI readiness and software engineering consultancy | Gebbasoft',
-    tr: 'Yapay zekâ hazırlığı ve yazılım danışmanlığı | Gebbasoft',
+    en: 'Gebbasoft | AI readiness and software engineering consultancy',
+    tr: 'Gebbasoft | Yapay zekâ hazırlığı ve yazılım danışmanlığı',
   },
   description: {
-    en: 'Gebbasoft is an AI-enabled software company in Istanbul: AI readiness, application modernisation, database performance and cloud delivery, built with your team.',
-    tr: 'Gebbasoft, İstanbul merkezli bir yazılım şirketidir: yapay zekâ hazırlığı, uygulama modernizasyonu, veritabanı performansı ve bulut teslimatı, ekibinizle birlikte.',
+    en: 'Gebbasoft, founded by Murat Can Sayılgan, is an AI-enabled software company in Istanbul: AI readiness, modernisation, database performance and cloud delivery.',
+    tr: 'Murat Can Sayılgan tarafından kurulan Gebbasoft, İstanbul merkezli bir yazılım şirketidir: yapay zekâ hazırlığı, modernizasyon, veritabanı performansı ve bulut teslimatı.',
   },
   imageAlt: {
     en: 'The Gebbasoft logo, a stylised insect under the company name, on a glass office wall',

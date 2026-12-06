@@ -142,6 +142,7 @@ export function renderPage(lang) {
         '@type': 'ProfessionalService',
         '@id': `${site.url}/#company`,
         name: site.name,
+        alternateName: site.aliases,
         url: site.url,
         description: meta.description[lang],
         email: site.email,
@@ -149,7 +150,7 @@ export function renderPage(lang) {
         image: `${site.url}/assets/og.jpg`,
         foundingDate: String(site.founded),
         knowsAbout: ['AI readiness', 'AI-assisted software engineering', 'SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades'],
-        founder: { '@type': 'Person', name: site.founder, jobTitle: 'Founder', sameAs: site.linkedin },
+        founder: { '@id': `${site.url}/#founder` },
         address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
         contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, availableLanguage: ['English', 'Turkish'] },
         hasOfferCatalog: {
@@ -162,10 +163,21 @@ export function renderPage(lang) {
         },
       },
       {
+        '@type': 'Person',
+        '@id': `${site.url}/#founder`,
+        name: site.founder,
+        alternateName: site.founderAliases,
+        jobTitle: 'Founder',
+        url: `${site.url}/#about`,
+        worksFor: { '@id': `${site.url}/#company` },
+        sameAs: [site.linkedin],
+      },
+      {
         '@type': 'WebSite',
         '@id': `${site.url}/#website`,
         url: site.url,
         name: site.name,
+        alternateName: site.aliases,
         inLanguage: ['en', 'tr'],
         publisher: { '@id': `${site.url}/#company` },
       },
@@ -180,6 +192,7 @@ ${head({ lang, root, title: meta.title[lang], description: meta.description[lang
 ${list(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${PATHS[l]}">`)}
 <link rel="alternate" hreflang="x-default" href="${site.url}/">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="${esc(site.founder)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
@@ -321,7 +334,7 @@ ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
       <dd>${t(site.location)}</dd>
       <dt>${t(ui.worksIn)}</dt>
       <dd>${t(about.languages)}</dd>
-      <dd class="profile"><a href="${esc(site.linkedin)}" rel="noopener">${t(ui.founderProfile)}</a></dd>
+      <dd class="profile"><a href="${esc(site.linkedin)}" rel="me noopener">${t(ui.founderProfile)}</a></dd>
     </dl>
   </div>
 </section>
