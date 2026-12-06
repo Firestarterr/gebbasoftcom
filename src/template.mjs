@@ -113,7 +113,8 @@ function industryList(t, root) {
       ? `<img src="${root}assets/clients/${esc(client.logo)}" alt="${name}" loading="lazy" decoding="async">`
       : `<span>${name}</span>`;
     const css = client.logo ? 'logo-tile' : 'logo-tile logo-name';
-    return project?.outcomes.length ? `<a class="${css}" href="#${esc(client.work)}">${inner}</a>` : `<span class="${css}">${inner}</span>`;
+    const box = project?.outcomes.length ? `<a class="${css}" href="#${esc(client.work)}">${inner}</a>` : `<span class="${css}">${inner}</span>`;
+    return `<div class="logo-item">${box}${client.partner ? `<span class="badge tile-badge">${t(ui.partnerBadge)}</span>` : ''}</div>`;
   };
   return list(industries, (group) => `      <li><h3>${t(group.name)}</h3><div class="clients">${group.clients.map(tile).join('')}</div></li>`);
 }
@@ -173,7 +174,6 @@ export function renderPage(lang) {
         name: site.founder,
         alternateName: site.founderAliases,
         jobTitle: 'Founder',
-        image: `${site.url}/assets/founder.jpg`,
         url: `${site.url}/#about`,
         worksFor: { '@id': `${site.url}/#company` },
         sameAs: [site.linkedin],
@@ -333,24 +333,17 @@ ${list(technologies, (group) => `      <li><h3>${t(group.name)}</h3><p>${group.i
       <h2>${t(ui.aboutTitle)}</h2>
 ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
     </div>
-    <div class="founder">
-      <figure class="founder-photo">
-        <img src="${root}assets/founder.jpg" alt="${esc(ui.founderPhotoAlt[lang])}" width="448" height="560" loading="lazy" decoding="async">
-      </figure>
-      <dl>
-        <dt>${t(ui.founderRole)}</dt>
-        <dd class="founder-name">${esc(site.founder)}</dd>
-        <dt>${t(ui.founded)}</dt>
-        <dd>${site.founded}</dd>
-        <dt>${t(ui.basedIn)}</dt>
-        <dd>${t(site.location)}</dd>
-        <dt>${t(ui.worksIn)}</dt>
-        <dd>${t(about.languages)}</dd>
-        <dt>${t(ui.partnerOf)}</dt>
-        <dd>${site.partnerOf.map((p) => (work.some((w) => w.id === p.work && w.outcomes.length) ? `<a href="#${esc(p.work)}">${esc(p.name)}</a>` : esc(p.name))).join(', ')}</dd>
-        <dd class="profile"><a href="${esc(site.linkedin)}" rel="me noopener">${t(ui.founderProfile)}</a></dd>
-      </dl>
-    </div>
+    <dl>
+      <dt>${t(ui.founded)}</dt>
+      <dd>${site.founded}</dd>
+      <dt>${t(ui.basedIn)}</dt>
+      <dd>${t(site.location)}</dd>
+      <dt>${t(ui.worksIn)}</dt>
+      <dd>${t(about.languages)}</dd>
+      <dt>${t(ui.partnerOf)}</dt>
+      <dd>${site.partnerOf.map((p) => (work.some((w) => w.id === p.work && w.outcomes.length) ? `<a href="#${esc(p.work)}">${esc(p.name)}</a>` : esc(p.name))).join(', ')}</dd>
+      <dd class="profile"><a href="${esc(site.linkedin)}" rel="me noopener">${t(ui.founderProfile)}</a></dd>
+    </dl>
   </div>
 </section>
 

@@ -116,6 +116,13 @@ test('search basics: titles, descriptions, canonical, hreflang, social tags, str
   assert.match(read('robots.txt'), /Sitemap: https:\/\/gebbasoft\.com\/sitemap\.xml/, 'robots.txt points to the sitemap');
 });
 
+test('Borusan CAT is shown as a partner in Industries too', () => {
+  for (const page of pages) {
+    const industries = read(page).match(/<section id="industries"[\s\S]*?<\/section>/)[0];
+    assert.match(industries, /<img src="[^"]*borusan-cat\.svg"[^>]*>(<\/a>|<\/span>)<span class="badge tile-badge">/, `${page}: partner label under the Borusan CAT logo`);
+  }
+});
+
 test('Borusan CAT is shown as a partner, in both languages', () => {
   assert.match(read('index.html'), /class="badge">Our partner<\/span>/, 'English partner badge');
   assert.match(read('tr/index.html'), /class="badge">İş ortağımız<\/span>/, 'Turkish partner badge');

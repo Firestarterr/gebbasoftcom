@@ -70,10 +70,8 @@ export const ui = {
   basedIn: { en: 'Based in', tr: 'Merkez' },
   worksIn: { en: 'We work in', tr: 'Çalışma dilleri' },
   founderProfile: { en: 'Our founder on LinkedIn', tr: 'Kurucumuzun LinkedIn profili' },
-  founderRole: { en: 'Founder', tr: 'Kurucu' },
   partnerBadge: { en: 'Our partner', tr: 'İş ortağımız' },
   partnerOf: { en: 'Partner of', tr: 'İş ortağı olduğumuz kurum' },
-  founderPhotoAlt: { en: 'Murat Can Sayılgan, founder of Gebbasoft, in a hard hat and safety vest', tr: 'Gebbasoft kurucusu Murat Can Sayılgan, baret ve güvenlik yeleğiyle' },
   themeToggle: { en: 'Switch between light and dark mode', tr: 'Açık ve koyu tema arasında geçiş yap' },
   email: { en: 'Send an email', tr: 'E-posta gönderin' },
   notFound: { en: 'This page does not exist.', tr: 'Bu sayfa bulunamadı.' },
@@ -210,9 +208,10 @@ export const services = [
 
 // Each client is a logo tile. `name` is the logo's alt text (a plain string, or {en, tr});
 // `logo` is a file in assets/clients/ (without one, the name is shown instead);
-// `work` is a project id from work.mjs, linked only when that project has a card.
+// `work` is a project id from work.mjs, linked only when that project has a card;
+// `partner: true` adds an "Our partner" label under the logo.
 export const industries = [
-  { name: { en: 'Heavy equipment', tr: 'İş makineleri' }, clients: [{ name: 'Borusan CAT', logo: 'borusan-cat.svg', work: 'borusan-cat' }] },
+  { name: { en: 'Heavy equipment', tr: 'İş makineleri' }, clients: [{ name: 'Borusan CAT', logo: 'borusan-cat.svg', work: 'borusan-cat', partner: true }] },
   {
     name: { en: 'Telecom', tr: 'Telekom' },
     clients: [
