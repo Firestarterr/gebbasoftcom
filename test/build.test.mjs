@@ -140,3 +140,28 @@ test('private details and internal notes stay off the site', () => {
     for (const [id, note] of Object.entries(notes)) assert.ok(!html.includes(note), `${id}: private note leaked`);
   }
 });
+
+test('the digital business card and its vCard exist in both languages', () => {
+  const vcf = read('murat-can-sayilgan.vcf');
+  assert.match(vcf, /^BEGIN:VCARD\r\nVERSION:3\.0\r\n/);
+  assert.match(vcf, /FN:Murat Can Sayılgan/);
+  assert.match(vcf, /TEL;TYPE=VOICE:\+90 542 317 2004/);
+  assert.match(vcf, /END:VCARD\r\n$/);
+  for (const page of ['card/index.html', 'tr/card/index.html']) {
+    const html = read(page);
+    assert.match(html, /href="[^"]*murat-can-sayilgan\.vcf" download/, `${page}: save-contact link`);
+    assert.match(html, /href="tel:\+905423172004"/, `${page}: call link`);
+    assert.match(html, /noindex/, `${page}: the card stays out of search`);
+    for (const [, target] of html.matchAll(/(?:href|src)="([^"#]*)"/g)) {
+      if (!target || /^(https?:|mailto:|tel:)/.test(target)) continue;
+      let file = join(dist, dirname(page), target);
+      if (target.endsWith('/')) file = join(file, 'index.html');
+      assert.ok(existsSync(file), `${page}: broken link ${target}`);
+    }
+  }
+});
+
+test('the card shows a QR code, and the printable QR file is a standalone SVG', () => {
+  for (const page of ['card/index.html', 'tr/card/index.html']) assert.match(read(page), /<svg class="qr"[^>]*role="img"/, `${page}: QR code`);
+  assert.match(read('murat-can-sayilgan-qr.svg'), /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, 'printable QR file');
+});

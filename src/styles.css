@@ -214,6 +214,24 @@ h2 + .note { margin: -12px 0 20px; }
 footer { border-top: 1px solid var(--line); padding: 20px 0; font-size: .86rem; color: var(--muted); }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
+/* digital business card */
+.card-page { display: grid; place-items: center; min-height: 100vh; padding: 20px; background: var(--tint); }
+.id-card { width: min(420px, 100%); text-align: center; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--orange); border-radius: var(--radius); padding: 28px 24px 22px; box-shadow: 0 10px 30px rgb(0 0 0 / .08); }
+.card-logo { display: block; width: 150px; margin: 0 auto 14px; }
+.id-card h1 { font-size: 1.6rem; margin-bottom: 2px; }
+.id-card .role { color: var(--accent-text); font-weight: 650; margin: 0; }
+.id-card .where { color: var(--muted); font-size: .9rem; margin: 2px 0 20px; }
+.id-card .save { display: block; width: 100%; }
+.card-icons { display: flex; justify-content: center; gap: 14px; margin-top: 16px; }
+.card-icons a { display: grid; place-items: center; width: 54px; height: 54px; color: var(--text); border: 1px solid var(--line); border-radius: 50%; }
+.card-icons a:hover { color: var(--accent-text); border-color: var(--orange); }
+.card-icons svg { width: 24px; height: 24px; }
+.card-icons svg:not([stroke]) { fill: currentColor; }
+.qr-box { margin: 22px 0 0; display: grid; justify-items: center; gap: 8px; }
+.qr { width: 220px; height: 220px; border: 1px solid var(--line); border-radius: 8px; }
+.qr-box figcaption { color: var(--muted); font-size: .85rem; max-width: 24em; }
+.card-lang { margin: 16px 0 0; font-size: .86rem; }
+
 .not-found { display: grid; place-items: center; min-height: 100vh; text-align: center; padding: 20px; }
 
 @media (max-width: 920px) {

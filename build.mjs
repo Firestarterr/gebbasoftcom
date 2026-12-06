@@ -5,7 +5,7 @@ import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import * as siteContent from './content/site.mjs';
 import * as workContent from './content/work.mjs';
-import { LANGS, PATHS, renderPage, renderNotFound } from './src/template.mjs';
+import { LANGS, PATHS, renderPage, renderNotFound, renderCard, renderVcard, renderQr } from './src/template.mjs';
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -41,6 +41,13 @@ for (const lang of LANGS) {
   await writeFile(`${dist}${PATHS[lang]}index.html`, renderPage(lang));
 }
 await writeFile(`${dist}404.html`, renderNotFound());
+for (const lang of LANGS) {
+  await mkdir(`${dist}${PATHS[lang]}card`, { recursive: true });
+  await writeFile(`${dist}${PATHS[lang]}card/index.html`, renderCard(lang));
+}
+await writeFile(`${dist}${siteContent.card.vcfFile}`, renderVcard());
+// The same code as a file for the printed card; xmlns makes it a standalone SVG.
+await writeFile(`${dist}${siteContent.card.qrFile}`, renderQr('en').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" '));
 
 const { url } = siteContent.site;
 await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${url}/sitemap.xml\n`);

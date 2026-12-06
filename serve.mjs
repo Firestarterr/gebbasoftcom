@@ -21,6 +21,7 @@ const types = {
   '.jpg': 'image/jpeg',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml',
+  '.vcf': 'text/vcard; charset=utf-8',
 };
 
 const build = () => promisify(execFile)(process.execPath, [join(root, 'build.mjs')]);

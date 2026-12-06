@@ -1,7 +1,8 @@
 // Page layout. Text does not belong here: it lives in content/.
 
-import { site, meta, ui, hero, readiness, stats, services, industries, steps, aiPractice, testimonials, technologies, about, contact } from '../content/site.mjs';
+import { site, meta, ui, hero, readiness, stats, services, industries, steps, aiPractice, testimonials, technologies, about, contact, card } from '../content/site.mjs';
 import { work } from '../content/work.mjs';
+import { qrSvg } from './qr.mjs';
 
 export const LANGS = ['en', 'tr'];
 export const PATHS = { en: '', tr: 'tr/' };
@@ -388,6 +389,72 @@ ${head({ lang: 'en', root: '/', title: `404 | ${site.name}`, description: ui.not
 <main>
   ${themedImage('/', 'logo.png', { rest: `alt="${esc(site.name)}" width="300" height="255"` })}
 ${list(LANGS, (l) => `  <p lang="${l}">${esc(ui.notFound[l])} <a href="/${PATHS[l]}">${esc(ui.home[l])}</a></p>`)}
+</main>
+</body>
+</html>
+`;
+}
+
+/** The contact as a vCard (3.0), so phones can save it in one tap. Lines end in CRLF. */
+export function renderVcard({ compact = false } = {}) {
+  const name = site.founder.split(' ');
+  const family = name.pop();
+  return [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `N:${family};${name.join(' ')};;;`,
+    `FN:${site.founder}`,
+    `ORG:${site.name}`,
+    `TEL;TYPE=VOICE:${site.phone.display}`,
+    `EMAIL;TYPE=INTERNET:${site.email}`,
+    `URL:${site.url}`,
+    ...(compact ? [] : [`URL:${site.linkedin}`, `ADR;TYPE=WORK:;;;${site.location.en.split(',')[0]};;;${site.location.en.split(',')[1].trim()}`]),
+    'END:VCARD',
+    '',
+  ].join('\r\n');
+}
+
+/** The QR code on the card holds a short vCard itself, so a phone camera can save the contact without opening any web page. */
+export const renderQr = (lang = 'en', className = 'qr') => qrSvg(renderVcard({ compact: true }), { label: card.qrLabel[lang], className });
+
+/** The digital business card. One short page; kept out of search results, shared by link or QR code. */
+export function renderCard(lang) {
+  const t = translator(lang);
+  const other = lang === 'en' ? 'tr' : 'en';
+  const root = '../'.repeat(lang === 'en' ? 1 : 2);
+  const cardPath = (l) => `${PATHS[l]}card/`;
+  const otherHref = lang === 'en' ? '../tr/card/' : '../../card/';
+  const home = lang === 'en' ? '../' : '../';
+  const stroke = (inner) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  const PHONE = stroke('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>');
+  const MAIL = stroke('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>');
+  const GLOBE = stroke('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>');
+  // Icon-only links: the label is read aloud and shown as a tooltip, not printed on the card.
+  const icon = (href, svg, label, extra = '') => `      <a href="${href}" aria-label="${label}" title="${label}"${extra}>${svg}</a>`;
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+${head({ lang, root, title: `${site.founder} | ${site.name}`, description: card.description[lang] })}
+<link rel="canonical" href="${site.url}/${cardPath(lang)}">
+<meta name="robots" content="noindex">
+</head>
+<body class="card-page">
+<main class="card-wrap">
+  <article class="id-card">
+    <a class="card-logo" href="${home}" aria-label="${esc(site.name)}">${themedImage(root, 'logo.png', { rest: `alt="${esc(site.name)}" width="900" height="766"` })}</a>
+    <h1>${esc(site.founder)}</h1>
+    <p class="role">${esc(site.name)}</p>
+    <p class="where">${t(site.location)}</p>
+    <a class="button save" href="${root}${card.vcfFile}" download="${esc(card.vcfFile)}">${t(card.save)}</a>
+    <div class="card-icons">
+${icon(`tel:${esc(site.phone.tel)}`, PHONE, `${t(card.call)} ${esc(site.phone.display)}`)}
+${icon(`mailto:${esc(site.email)}`, MAIL, `${t(card.email)} ${esc(site.email)}`)}
+${icon(esc(site.linkedin), LINKEDIN_ICON, t(card.linkedin), ' rel="me noopener"')}
+${icon(home, GLOBE, `${t(card.website)} gebbasoft.com`)}
+    </div>
+    <figure class="qr-box">${renderQr(lang)}<figcaption>${t(card.scan)}</figcaption></figure>
+    <p class="card-lang"><a href="${otherHref}" lang="${other}" hreflang="${other}">${t(ui.switchTo)}</a></p>
+  </article>
 </main>
 </body>
 </html>

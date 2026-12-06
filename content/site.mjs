@@ -339,3 +339,18 @@ export const contact = {
     tr: 'Yapay zekâ için bir plan, yeni bir ürün, yaşlanan bir sistem, uzun bir güvenlik açığı raporu, yaklaşan bir bulut tarihi. Sorunla başlayalım.',
   },
 };
+
+// The digital business card at /card/ (owner, 2026-12-06). It shows the company name only, no job title (owner, 2026-12-06).
+export const card = {
+  title: { en: 'Digital business card', tr: 'Dijital kartvizit' },
+  description: { en: 'Contact details for Murat Can Sayılgan, Gebbasoft.', tr: 'Murat Can Sayılgan, Gebbasoft iletişim bilgileri.' },
+  save: { en: 'Save contact', tr: 'Kişilere ekle' },
+  call: { en: 'Call', tr: 'Ara' },
+  email: { en: 'Email', tr: 'E-posta' },
+  website: { en: 'Website', tr: 'Web sitesi' },
+  linkedin: { en: 'LinkedIn', tr: 'LinkedIn' },
+  scan: { en: 'Scan with your phone camera to save my contact', tr: 'Kişiyi telefonunuza kaydetmek için kamerayla okutun' },
+  qrLabel: { en: 'QR code with the contact details', tr: 'İletişim bilgilerini içeren QR kod' },
+  vcfFile: 'murat-can-sayilgan.vcf',
+  qrFile: 'murat-can-sayilgan-qr.svg',
+};
