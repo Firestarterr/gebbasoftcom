@@ -77,14 +77,28 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .hero { padding: clamp(32px, 5vw, 56px) 0 clamp(24px, 4vw, 40px); }
 .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
 .lead { font-size: 1.12rem; color: var(--muted); max-width: 36em; }
-.ready { background: var(--band); color: var(--on-band); border: 1px solid var(--band-edge); border-radius: var(--radius); padding: 22px 26px 6px; }
-.ready h2 { font-size: 1.1rem; margin: 0 0 4px; color: var(--on-band); letter-spacing: 0; }
-.ready li { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; padding: 14px 0; }
-.ready li + li { border-top: 1px solid var(--band-line); }
+.ready { background: var(--band); color: var(--on-band); border: 1px solid var(--band-edge); border-radius: var(--radius); padding: 0 22px 8px; }
+.ready h2 { font-size: .8rem; margin: 0; color: var(--on-band-faint); letter-spacing: .02em; font-weight: 500; text-wrap: wrap; }
+.ready li { display: grid; grid-template-columns: 124px 1fr; column-gap: 16px; padding: 12px 0; }
+.ready li + li { border-top: 1px dashed var(--band-line); }
 .ready b { color: var(--yellow); font-size: 1rem; line-height: 1.45; }
 .ready span { font-size: .95rem; line-height: 1.45; color: var(--on-band-soft); }
+/* Console look: a terminal window. Always dark, in light mode too. */
+.console { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.console .bar { display: flex; align-items: center; gap: 12px; margin: 0 -22px; padding: 10px 16px; border-bottom: 1px solid var(--band-line); }
+.console .dots { display: flex; gap: 6px; }
+.console .dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.console .dots i:nth-child(2) { background: #febc2e; }
+.console .dots i:nth-child(3) { background: #28c840; }
+.console .cmd { margin: 0; padding-top: 14px; font-size: .85rem; color: var(--on-band-soft); }
+.console .cmd:last-child { padding-top: 10px; padding-bottom: 6px; }
+.console .cmd em { font-style: normal; color: #7ee787; }
+.console li b::before { content: "✓ "; color: #7ee787; }
+.console b, .console span { font-size: .88rem; }
+.caret { display: inline-block; width: .55em; height: 1em; vertical-align: text-bottom; background: var(--yellow); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 .delivered { padding: 12px 0 36px; }
-.ledger { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 28px; }
+.ledger { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 28px; }
 .ledger li { display: grid; align-content: start; row-gap: 3px; border-top: 3px solid var(--orange); padding-top: 12px; }
 .ledger b { font-size: 2rem; line-height: 1.1; color: var(--accent-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ledger span { font-size: .93rem; line-height: 1.4; }
@@ -191,8 +205,11 @@ h2 + .note { margin: -12px 0 20px; }
 .contact p { max-width: 34em; margin-inline: auto; color: var(--on-band-soft); }
 .contact .actions { justify-content: center; margin-block: 24px 16px; }
 .contact .button { color: var(--on-accent); }
-.contact .address { margin-bottom: 0; }
+.contact .address { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 28px; max-width: none; margin-bottom: 0; }
 .contact .address a { color: var(--yellow); overflow-wrap: anywhere; }
+.contact .social { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--band-line); border-radius: 50%; }
+.contact .social:hover { border-color: var(--yellow); }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
 
 footer { border-top: 1px solid var(--line); padding: 20px 0; font-size: .86rem; color: var(--muted); }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
@@ -237,8 +254,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .clients { flex-direction: column; gap: 6px; }
   .logo-item { width: 100%; }
   .logo-tile { width: 100%; height: 48px; }
-  .ready { padding: 16px 18px 2px; }
-  .ready li { grid-template-columns: 80px 1fr; column-gap: 12px; padding: 10px 0; }
+  .ready { padding: 0 16px 4px; }
+  .console .bar { margin: 0 -16px; }
+  .ready li { grid-template-columns: 1fr; row-gap: 2px; padding: 10px 0; }
   .delivered { padding-bottom: 24px; }
   .ledger { grid-auto-columns: 62%; gap: 12px; }
   .ledger b { font-size: 1.7rem; }
@@ -252,4 +270,5 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .caret { animation: none; }
 }

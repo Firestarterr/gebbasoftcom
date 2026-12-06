@@ -13,6 +13,8 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 /** Picks the language of a localised value and escapes it. Plain strings pass through. */
 const translator = (lang) => (value) => esc(typeof value === 'string' ? value : value[lang]);
 
+const LINKEDIN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>`;
+
 const list = (items, render) => items.map(render).join('\n');
 
 // Runs before the page paints. Follows the system setting until the visitor picks a theme.
@@ -158,7 +160,7 @@ export function renderPage(lang) {
         knowsAbout: ['AI readiness', 'AI-assisted software engineering', 'SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades'],
         founder: { '@id': `${site.url}/#founder` },
         address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
-        contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, availableLanguage: ['English', 'Turkish'] },
+        contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.phone.tel, availableLanguage: ['English', 'Turkish'] },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: ui.servicesTitle[lang],
@@ -245,11 +247,13 @@ ${list(Object.entries(ui.nav), ([id, label]) => `      <a href="#${id}">${t(labe
         <a class="button ghost" href="#work">${t(hero.secondaryCta)}</a>
       </p>
     </div>
-    <div class="ready">
-      <h2>${t(ui.readyTitle)}</h2>
+    <div class="ready console">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h2>${t(ui.readyTitle)}</h2></div>
+      <p class="cmd" aria-hidden="true"><em>$</em> gebbasoft readiness</p>
       <ul>
 ${list(readiness, (r) => `        <li><b>${t(r.label)}</b><span>${t(r.text)}</span></li>`)}
       </ul>
+      <p class="cmd" aria-hidden="true"><em>$</em> <span class="caret"></span></p>
     </div>
   </div>
 </section>
@@ -352,7 +356,11 @@ ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
     <h2>${t(contact.title)}</h2>
     <p>${t(contact.text)}</p>
     <p class="actions"><a class="button" href="${mailto}">${t(ui.email)}</a></p>
-    <p class="address"><a href="${mailto}">${esc(site.email)}</a></p>
+    <p class="address">
+      <a href="${mailto}">${esc(site.email)}</a>
+      <a href="tel:${esc(site.phone.tel)}" aria-label="${t(ui.call)} ${esc(site.phone.display)}">${esc(site.phone.display)}</a>
+      <a class="social" href="${esc(site.linkedin)}" rel="me noopener" aria-label="${t(ui.founderProfile)}" title="LinkedIn">${LINKEDIN_ICON}</a>
+    </p>
   </div>
 </section>
 </main>

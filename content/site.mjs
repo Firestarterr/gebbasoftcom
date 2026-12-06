@@ -10,6 +10,8 @@ export const site = {
   founderAliases: ['Murat Can SAYILGAN', 'Murat Can Sayilgan', 'Murat Sayılgan'],
   founded: 2018,
   email: 'muratsayilgan@gebbasoft.com',
+  // Shown because the owner asked for it (2026-12-06).
+  phone: { display: '+90 542 317 2004', tel: '+905423172004' },
   linkedin: 'https://www.linkedin.com/in/msayilgan/',
   recommendations: 'https://www.linkedin.com/in/msayilgan/details/recommendations/',
   location: { en: 'Istanbul, Türkiye', tr: 'İstanbul, Türkiye' },
@@ -36,7 +38,7 @@ export const meta = {
 export const ui = {
   // In page order. Contact is the header button.
   nav: {
-    industries: { en: 'Industries', tr: 'Sektörler' },
+    industries: { en: 'Clients', tr: 'Müşteriler' },
     work: { en: 'Work', tr: 'Çalışmalar' },
     services: { en: 'Services', tr: 'Hizmetler' },
     process: { en: 'How we work', tr: 'Nasıl çalışırız' },
@@ -59,7 +61,7 @@ export const ui = {
   moreResults: { en: '{n} more results', tr: '{n} sonuç daha' },
   servicesTitle: { en: 'What we do', tr: 'Neler yapıyoruz' },
   aiTitle: { en: 'How we use AI ourselves', tr: 'Yapay zekâyı kendi işimizde nasıl kullanıyoruz' },
-  industriesTitle: { en: 'Industries we have worked in', tr: 'Çalıştığımız sektörler' },
+  industriesTitle: { en: 'Trusted by', tr: 'Bize güvenenler' },
   processTitle: { en: 'How we work', tr: 'Nasıl çalışırız' },
   testimonialsTitle: { en: 'What client teams say', tr: 'Müşteri ekipleri ne diyor' },
   testimonialsNote: { en: '', tr: 'Alıntılar özgün dilinde (İngilizce) verilmiştir.' },
@@ -74,6 +76,7 @@ export const ui = {
   partnerOf: { en: 'Partner of', tr: 'İş ortağı olduğumuz kurum' },
   themeToggle: { en: 'Switch between light and dark mode', tr: 'Açık ve koyu tema arasında geçiş yap' },
   email: { en: 'Send an email', tr: 'E-posta gönderin' },
+  call: { en: 'Call', tr: 'Arayın' },
   notFound: { en: 'This page does not exist.', tr: 'Bu sayfa bulunamadı.' },
   home: { en: 'Back to the home page', tr: 'Ana sayfaya dön' },
 };
@@ -150,6 +153,11 @@ export const stats = [
     value: { en: '15+', tr: '15+' },
     label: { en: 'years of engineering behind the work, strong in databases, performance and AI', tr: 'yıllık mühendislik deneyimi; veritabanı, performans ve yapay zekâda güçlü' },
     client: { en: 'Founder-led', tr: 'Kurucu liderliğinde' },
+  },
+  {
+    value: { en: 'NDA', tr: 'NDA' },
+    label: { en: 'protected: your code and data stay yours', tr: 'korumalı: kodunuz ve verileriniz size ait kalır' },
+    client: { en: 'Every engagement', tr: 'Her çalışmada' },
   },
 ];
 

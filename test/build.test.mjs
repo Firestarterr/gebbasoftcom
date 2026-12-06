@@ -31,7 +31,7 @@ test('every local link and asset exists', () => {
   for (const page of pages) {
     const html = read(page);
     for (const [, target] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
-      if (/^(https?:|mailto:)/.test(target)) continue;
+      if (/^(https?:|mailto:|tel:)/.test(target)) continue;
       if (target.startsWith('#')) {
         assert.ok(html.includes(`id="${target.slice(1)}"`), `${page}: no element for ${target}`);
         continue;
@@ -66,7 +66,7 @@ test('the first screen leads with AI readiness, then results, and names no techn
     const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('<section id="industries"'));
     const heading = hero.match(/<h1>(.*?)<\/h1>/s)?.[1] ?? '';
     assert.match(heading, /\bAI\b|yapay zek/i, `${page}: the headline should be about AI`);
-    assert.match(hero, /class="ready"/, `${page}: no AI readiness panel`);
+    assert.match(hero, /class="ready[" ]/, `${page}: no AI readiness panel`);
     assert.match(hero, /class="ledger[" ]/, `${page}: no delivered results under the headline`);
     assert.doesNotMatch(hero, /CVE/, `${page}: the CVE count is not shown on the first screen (owner, 2026-12-06)`);
     assert.doesNotMatch(hero, /\b(Java|Spring|EJB|Docker|Azure|Kubernetes|Claude|ChatGPT|OpenAI|GPT|LLM)\b/, `${page}: technology or tool name on the first screen`);
@@ -132,7 +132,9 @@ test('Borusan CAT is shown as a partner, in both languages', () => {
 test('private details and internal notes stay off the site', () => {
   for (const page of pages) {
     const html = read(page);
-    assert.doesNotMatch(html, /tel:|\+90[\s\d]{8,}/, 'phone number');
+    // The owner asked for this one number to be shown (2026-12-06); any other phone number is private.
+    const phones = [...html.matchAll(/tel:\+?[\d]+|\+90[\s\d]{8,}/g)].map(([m]) => m.replace(/\D/g, ''));
+    assert.ok(phones.length && phones.every((p) => p === '905423172004'), `${page}: only the owner's published number may appear`);
     assert.doesNotMatch(html, /@gmail\.com/, 'personal e-mail');
     assert.doesNotMatch(html, /\bundefined\b|\[object Object\]/, 'rendering error');
     for (const [id, note] of Object.entries(notes)) assert.ok(!html.includes(note), `${id}: private note leaked`);
