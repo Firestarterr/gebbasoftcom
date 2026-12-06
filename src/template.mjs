@@ -45,7 +45,7 @@ ${list(outcomes, (o) => `<li><strong>${t(o.result)}</strong><span>${t(o.how)}</s
 </ul>`;
 
 const partnerNote = (item, lang) => (item.partner ? `, ${esc(ui.via[lang].replace('{partner}', item.partner))}` : '');
-const caseTop = (item, t, lang) => `  <p class="client">${t(item.client)}</p>
+const caseTop = (item, t, lang) => `  <p class="client">${t(item.client)}${item.ourPartner ? ` <span class="badge">${t(ui.partnerBadge)}</span>` : ''}</p>
   <p class="context">${t(item.industry)}${partnerNote(item, lang)}</p>
   <h3>${t(item.headline)}</h3>`;
 const stack = (item) => `<p class="stack">${item.tags.map(esc).join(', ')}</p>`;
@@ -103,14 +103,19 @@ function ledger(t) {
   });
 }
 
-function industryList(t) {
-  // A client is a link only when its project has a card to land on.
-  const clients = (ids) => [...new Map(ids.map((id) => {
-    const item = work.find((entry) => entry.id === id);
-    if (!item) throw new Error(`industries: no project called "${id}"`);
-    return [t(item.client), item.outcomes.length ? id : null];
-  }))].map(([name, id]) => (id ? `<a href="#${esc(id)}">${name}</a>` : name)).join(', ');
-  return list(industries, (group) => `      <li><h3>${t(group.name)}</h3><p>${clients(group.work)}</p></li>`);
+function industryList(t, root) {
+  // A client is a link only when its project has a card to land on; without a logo file its name is shown.
+  const tile = (client) => {
+    const name = t(client.name);
+    const project = client.work && work.find((entry) => entry.id === client.work);
+    if (client.work && !project) throw new Error(`industries: no project called "${client.work}"`);
+    const inner = client.logo
+      ? `<img src="${root}assets/clients/${esc(client.logo)}" alt="${name}" loading="lazy" decoding="async">`
+      : `<span>${name}</span>`;
+    const css = client.logo ? 'logo-tile' : 'logo-tile logo-name';
+    return project?.outcomes.length ? `<a class="${css}" href="#${esc(client.work)}">${inner}</a>` : `<span class="${css}">${inner}</span>`;
+  };
+  return list(industries, (group) => `      <li><h3>${t(group.name)}</h3><div class="clients">${group.clients.map(tile).join('')}</div></li>`);
 }
 
 function head({ lang, root, title, description }) {
@@ -168,6 +173,7 @@ export function renderPage(lang) {
         name: site.founder,
         alternateName: site.founderAliases,
         jobTitle: 'Founder',
+        image: `${site.url}/assets/founder.jpg`,
         url: `${site.url}/#about`,
         worksFor: { '@id': `${site.url}/#company` },
         sameAs: [site.linkedin],
@@ -224,7 +230,7 @@ ${list(Object.entries(ui.nav), ([id, label]) => `      <a href="#${id}">${t(labe
       <a class="lang" href="${otherHref}" lang="${other}" hreflang="${other}">${t(ui.switchTo)}</a>
       <button class="theme" type="button" data-theme-toggle aria-label="${t(ui.themeToggle)}" title="${t(ui.themeToggle)}">${ICONS}</button>
     </div>
-    <a class="button cta" href="#contact">${t(ui.talk)}</a>
+    <a class="button cta" href="${mailto}">${t(ui.talk)}</a>
   </div>
 </header>
 
@@ -235,7 +241,7 @@ ${list(Object.entries(ui.nav), ([id, label]) => `      <a href="#${id}">${t(labe
       <h1>${t(hero.title)}</h1>
       <p class="lead">${t(hero.lead)}</p>
       <p class="actions">
-        <a class="button" href="#contact">${t(hero.primaryCta)}</a>
+        <a class="button" href="${mailto}?subject=${encodeURIComponent(ui.mailSubjectAi[lang])}">${t(hero.primaryCta)}</a>
         <a class="button ghost" href="#work">${t(hero.secondaryCta)}</a>
       </p>
     </div>
@@ -260,7 +266,7 @@ ${ledger(t)}
   <div class="wrap">
     <h2>${t(ui.industriesTitle)}</h2>
     <ul class="industries">
-${industryList(t)}
+${industryList(t, root)}
     </ul>
   </div>
 </section>
@@ -327,15 +333,23 @@ ${list(technologies, (group) => `      <li><h3>${t(group.name)}</h3><p>${group.i
       <h2>${t(ui.aboutTitle)}</h2>
 ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
     </div>
-    <dl>
-      <dt>${t(ui.founded)}</dt>
-      <dd>${site.founded}</dd>
-      <dt>${t(ui.basedIn)}</dt>
-      <dd>${t(site.location)}</dd>
-      <dt>${t(ui.worksIn)}</dt>
-      <dd>${t(about.languages)}</dd>
-      <dd class="profile"><a href="${esc(site.linkedin)}" rel="me noopener">${t(ui.founderProfile)}</a></dd>
-    </dl>
+    <div class="founder">
+      <figure class="founder-photo">
+        <img src="${root}assets/founder.jpg" alt="${esc(ui.founderPhotoAlt[lang])}" width="448" height="560" loading="lazy" decoding="async">
+        <figcaption><b>${esc(site.founder)}</b><span>${t(ui.founderRole)}</span></figcaption>
+      </figure>
+      <dl>
+        <dt>${t(ui.founded)}</dt>
+        <dd>${site.founded}</dd>
+        <dt>${t(ui.basedIn)}</dt>
+        <dd>${t(site.location)}</dd>
+        <dt>${t(ui.worksIn)}</dt>
+        <dd>${t(about.languages)}</dd>
+        <dt>${t(ui.partnerOf)}</dt>
+        <dd>${site.partnerOf.map((p) => (work.some((w) => w.id === p.work && w.outcomes.length) ? `<a href="#${esc(p.work)}">${esc(p.name)}</a>` : esc(p.name))).join(', ')}</dd>
+        <dd class="profile"><a href="${esc(site.linkedin)}" rel="me noopener">${t(ui.founderProfile)}</a></dd>
+      </dl>
+    </div>
   </div>
 </section>
 

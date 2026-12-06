@@ -13,6 +13,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/msayilgan/',
   recommendations: 'https://www.linkedin.com/in/msayilgan/details/recommendations/',
   location: { en: 'Istanbul, Türkiye', tr: 'İstanbul, Türkiye' },
+  // Companies Gebbasoft is a partner of (owner, 2026-12-06). `work` is the project id it links to.
+  partnerOf: [{ name: 'Borusan CAT', work: 'borusan-cat' }],
 };
 
 export const meta = {
@@ -41,6 +43,7 @@ export const ui = {
     about: { en: 'About', tr: 'Hakkımızda' },
   },
   talk: { en: 'Talk to us', tr: 'Bize ulaşın' },
+  mailSubjectAi: { en: 'Talking about AI readiness', tr: 'Yapay zekâ hazırlığı hakkında' },
   readyTitle: { en: 'What AI readiness covers', tr: 'Yapay zekâ hazırlığı neleri kapsar' },
   resultsLabel: { en: 'Selected results', tr: 'Seçilmiş sonuçlar' },
   startedWith: { en: 'Where it started', tr: 'Başlangıç noktası' },
@@ -67,6 +70,10 @@ export const ui = {
   basedIn: { en: 'Based in', tr: 'Merkez' },
   worksIn: { en: 'We work in', tr: 'Çalışma dilleri' },
   founderProfile: { en: 'Our founder on LinkedIn', tr: 'Kurucumuzun LinkedIn profili' },
+  founderRole: { en: 'Founder', tr: 'Kurucu' },
+  partnerBadge: { en: 'Our partner', tr: 'İş ortağımız' },
+  partnerOf: { en: 'Partner of', tr: 'İş ortağı olduğumuz kurum' },
+  founderPhotoAlt: { en: 'Murat Can Sayılgan, founder of Gebbasoft, in a hard hat and safety vest', tr: 'Gebbasoft kurucusu Murat Can Sayılgan, baret ve güvenlik yeleğiyle' },
   themeToggle: { en: 'Switch between light and dark mode', tr: 'Açık ve koyu tema arasında geçiş yap' },
   email: { en: 'Send an email', tr: 'E-posta gönderin' },
   notFound: { en: 'This page does not exist.', tr: 'Bu sayfa bulunamadı.' },
@@ -125,25 +132,25 @@ export const readiness = [
 export const stats = [
   {
     value: { en: 'Faster', tr: 'Daha hızlı' },
-    label: { en: 'a major performance epic led on a quality management product', tr: 'kalite yönetimi ürününde yönettiğimiz büyük bir performans iş paketi' },
+    label: { en: 'performance analysis and go-live preparations on a quality management product', tr: 'kalite yönetimi ürününde performans analizi ve canlıya alma hazırlıkları' },
     client: 'MasterControl',
     work: 'mastercontrol',
   },
   {
     value: { en: '50 s → 1 s', tr: '50 sn → 1 sn' },
-    label: { en: 'for an Excel export, after database indexes and paged queries', tr: 'bir Excel dışa aktarımında; veritabanı indeksleri ve sayfalı sorgular sonrası' },
+    label: { en: 'for document generation, after database indexes and paged queries', tr: 'belge üretiminde; veritabanı indeksleri ve sayfalı sorgular sonrası' },
     client: 'Borusan CAT',
     work: 'borusan-cat',
   },
   {
     value: { en: '1 → 4', tr: '1 → 4' },
-    label: { en: 'one legacy application became four services', tr: 'tek bir eski uygulama dört servise dönüştü' },
+    label: { en: 'one legacy application became four microservices', tr: 'tek bir eski uygulama dört mikroservise dönüştü' },
     client: 'Borusan CAT',
     work: 'borusan-cat',
   },
   {
     value: { en: '15+', tr: '15+' },
-    label: { en: 'years of engineering behind the work, strongest in databases, performance and AI', tr: 'yıllık mühendislik deneyimi; en güçlü alanlar veritabanı, performans ve yapay zekâ' },
+    label: { en: 'years of engineering behind the work, strong in databases, performance and AI', tr: 'yıllık mühendislik deneyimi; veritabanı, performans ve yapay zekâda güçlü' },
     client: { en: 'Founder-led', tr: 'Kurucu liderliğinde' },
   },
 ];
@@ -201,15 +208,34 @@ export const services = [
   },
 ];
 
-// `work` lists ids from work.mjs; client names are taken from there.
+// Each client is a logo tile. `name` is the logo's alt text (a plain string, or {en, tr});
+// `logo` is a file in assets/clients/ (without one, the name is shown instead);
+// `work` is a project id from work.mjs, linked only when that project has a card.
 export const industries = [
-  { name: { en: 'Heavy equipment', tr: 'İş makineleri' }, work: ['borusan-cat'] },
-  { name: { en: 'Telecom', tr: 'Telekom' }, work: ['turkcell-slcm', 'ooredoo-sscm'] },
-  { name: { en: 'Quality management', tr: 'Kalite yönetimi' }, work: ['mastercontrol'] },
-  { name: { en: 'Insurance', tr: 'Sigorta' }, work: ['ryan-amwins'] },
-  { name: { en: 'Healthcare', tr: 'Sağlık' }, work: ['unitedhealth'] },
-  { name: { en: 'Fintech', tr: 'Finans teknolojileri' }, work: ['stockpile'] },
-  { name: { en: 'Public sector', tr: 'Kamu' }, work: ['ibb-tender'] },
+  { name: { en: 'Heavy equipment', tr: 'İş makineleri' }, clients: [{ name: 'Borusan CAT', logo: 'borusan-cat.svg', work: 'borusan-cat' }] },
+  {
+    name: { en: 'Telecom', tr: 'Telekom' },
+    clients: [
+      { name: 'Turkcell', logo: 'turkcell.png', work: 'turkcell-slcm' },
+      { name: 'Ooredoo Qatar', logo: 'ooredoo.svg', work: 'ooredoo-sscm' },
+      { name: 'Avea', logo: 'avea.svg' },
+    ],
+  },
+  { name: { en: 'Quality management', tr: 'Kalite yönetimi' }, clients: [{ name: 'MasterControl', logo: 'mastercontrol.png', work: 'mastercontrol' }] },
+  {
+    name: { en: 'Insurance', tr: 'Sigorta' },
+    clients: [
+      { name: 'Ryan Specialty', logo: 'ryan-specialty.svg', work: 'ryan-amwins' },
+      { name: 'Amwins', logo: 'amwins.svg', work: 'ryan-amwins' },
+    ],
+  },
+  { name: { en: 'Healthcare', tr: 'Sağlık' }, clients: [{ name: 'UnitedHealth Group', logo: 'unitedhealth.png', work: 'unitedhealth' }] },
+  { name: { en: 'Fintech', tr: 'Finans teknolojileri' }, clients: [{ name: 'Stockpile', work: 'stockpile' }] },
+  {
+    name: { en: 'Public sector', tr: 'Kamu' },
+    clients: [{ name: { en: 'Istanbul Metropolitan Municipality', tr: 'İstanbul Büyükşehir Belediyesi' }, logo: 'istanbul-municipality.svg', work: 'ibb-tender' }],
+  },
+  { name: { en: 'Software services', tr: 'Yazılım hizmetleri' }, clients: [{ name: 'Zoolatech', logo: 'zoolatech.svg' }] },
 ];
 
 // Shown as numbered steps, in this order.
@@ -219,12 +245,12 @@ export const steps = [
     text: { en: 'We agree on the result you need before choosing the technology.', tr: 'Teknolojiyi seçmeden önce ihtiyaç duyduğunuz sonucu netleştiririz.' },
   },
   {
-    title: { en: 'Ship something small', tr: 'Küçük bir sürüm çıkarırız' },
+    title: { en: 'Most lovable product', tr: 'En sevilesi ürün' },
     text: { en: 'The smallest solution people will love goes in front of users early.', tr: 'Kullanıcıların seveceği en küçük çözüm erkenden kullanıma açılır.' },
   },
   {
-    title: { en: 'Learn and improve', tr: 'Öğrenir ve geliştiririz' },
-    text: { en: 'Feedback drives the next step, and the code is written with that step in mind.', tr: 'Sonraki adımı geri bildirim belirler; kod o adım düşünülerek yazılır.' },
+    title: { en: 'Observe and act before feedback', tr: 'Geri bildirimden önce gözlemler, harekete geçeriz' },
+    text: { en: 'We watch how the product is used and act before feedback arrives; the code is written with the next step in mind.', tr: 'Ürünün nasıl kullanıldığını izler, geri bildirim gelmeden harekete geçeriz; kod bir sonraki adım düşünülerek yazılır.' },
   },
   {
     title: { en: 'Leave your team stronger', tr: 'Ekibiniz güçlenir' },
@@ -292,8 +318,8 @@ export const about = {
       tr: 'Gebbasoft, İstanbul merkezli, yapay zekâyı işinin parçası yapmış bir yazılım şirketidir. İşin tüm yolunu üstleniriz: yapay zekâ hazırlığı, analiz, kod, veritabanı, sunucu, dağıtım hatları ve ekip liderliği.',
     },
     {
-      en: 'Founded by Murat Can Sayılgan, a computer engineer from Istanbul Technical University with more than 15 years in Java, deep experience in SQL and databases, a record of leading performance work, and a daily practice of AI-assisted engineering.',
-      tr: 'Kurucusu Murat Can Sayılgan, İstanbul Teknik Üniversitesi mezunu; 15 yılı aşkın Java deneyimine, SQL ve veritabanlarında derin bilgiye, performans iyileştirme çalışmalarını yönetme geçmişine ve günlük yapay zekâ destekli mühendislik pratiğine sahip bir bilgisayar mühendisidir.',
+      en: 'Founded by Murat Can Sayılgan, a computer engineer from Istanbul Technical University. Java coding is the core strength, with more than 15 years behind it, alongside strong SQL and database skills, a record of leading performance work and a daily practice of AI-assisted engineering.',
+      tr: 'Kurucusu Murat Can Sayılgan, İstanbul Teknik Üniversitesi mezunu bir bilgisayar mühendisidir. Asıl güç, 15 yılı aşkın deneyimle Java kodlamadır; yanında güçlü SQL ve veritabanı bilgisi, performans iyileştirme çalışmalarını yönetme geçmişi ve günlük yapay zekâ destekli mühendislik pratiği vardır.',
     },
   ],
   languages: { en: 'English and Turkish', tr: 'İngilizce ve Türkçe' },

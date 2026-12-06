@@ -25,8 +25,8 @@ Every text has an `en` and a `tr`. The build stops if one is missing.
 
 Add a block to `work` in `content/work.mjs`. The order in the file is the order on the page.
 The first project with results is the case study: give it a `start` line; it shows 4 results and the
-rest open on click. Other cards show one result (mark it `show: true`) and open them all on click. A project with no results gets no card (its client can still be named under an industry). To list it under an industry,
-add its `id` to `industries` in `content/site.mjs`.
+rest open on click. Other cards show one result (mark it `show: true`) and open them all on click. A project with no results gets no card (its client can still be named under an industry). To show its client under an industry,
+add a client to `industries` in `content/site.mjs` (`work` is the project id; `logo` is a file in `assets/clients/`).
 
 ```js
 {

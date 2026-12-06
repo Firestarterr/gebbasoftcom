@@ -5,6 +5,7 @@
 //             the first project is the case study: it shows its first 4, the rest open on click
 //             the other cards show one (marked `show: true`, else the first) and open all on click
 //             a project without outcomes gets no card; its client is still named under industries
+//   ourPartner  true when Gebbasoft is a partner of the client (shows an "Our partner" badge)
 //   start     where it started (first project only)
 //   summary   one line of context, inside the opened card; on the first project, what we took on
 //   Open questions about a project go in notes.local.mjs (git-ignored, never published).
@@ -15,6 +16,7 @@ export const work = [
   {
     id: 'borusan-cat',
     client: 'Borusan CAT',
+    ourPartner: true,
     industry: { en: 'Heavy equipment · 11 countries, 3 continents', tr: 'İş makineleri · 11 ülke, 3 kıta' },
     headline: {
       en: 'From a legacy EJB application to fast, Azure-ready microservices',
@@ -30,7 +32,7 @@ export const work = [
     },
     outcomes: [
       {
-        result: { en: 'An Excel export that took 50 seconds now takes about 1', tr: 'Bir Excel dışa aktarımı 50 saniyeden yaklaşık 1 saniyeye indi' },
+        result: { en: 'Document generation that took 50 seconds now takes about 1', tr: 'Belge üretimi 50 saniyeden yaklaşık 1 saniyeye indi' },
         how: { en: 'Added database indexes on the tables it reads, then moved it to paged queries', tr: 'Okuduğu tablolara veritabanı indeksleri eklendi, ardından sayfalı sorgulara geçildi' },
       },
       {
@@ -42,16 +44,16 @@ export const work = [
         how: { en: 'Moved to Spring Boot and split into mobile API, admin portal, background processing and web backend, each with Docker', tr: 'Spring Boot’a geçiş; mobil API, yönetim portalı, arka plan işlemleri ve web arka ucu olarak ayrım, tümü Docker ile' },
       },
       {
+        result: { en: 'Spring Boot upgraded from 2.7 to 3.5 on Java 21', tr: 'Spring Boot 2.7’den 3.5’e, Java 21 ile yükseltildi' },
+        how: { en: 'Including the move from javax to Jakarta; known security vulnerabilities were removed with it', tr: 'javax’tan Jakarta’ya geçiş dahil; bilinen güvenlik açıkları bununla giderildi' },
+      },
+      {
         result: { en: 'Repeatable releases', tr: 'Tekrarlanabilir sürümler' },
         how: { en: 'Set up the CI/CD pipelines and the Docker-based deployment', tr: 'CI/CD hatları ve Docker tabanlı dağıtım kuruldu' },
       },
       {
         result: { en: 'Azure deployment enabled', tr: 'Azure’a kurulumun önü açıldı' },
         how: { en: 'Containerised services, and file storage moved to Azure Blob Storage with existing attachments still downloadable', tr: 'Konteynerleştirilmiş servisler; dosyalar Azure Blob Storage’a taşındı, mevcut ekler indirilmeye devam ediyor' },
-      },
-      {
-        result: { en: 'Known security vulnerabilities removed by the framework upgrade', tr: 'Bilinen güvenlik açıkları çatı yükseltmesiyle giderildi' },
-        how: { en: 'Upgraded Spring Boot 2.7 → 3.5 on Java 21, including the move from javax to Jakarta', tr: 'Java 21 ile Spring Boot 2.7 → 3.5 yükseltmesi, javax’tan Jakarta’ya geçiş dahil' },
       },
       {
         result: { en: 'A mission-critical system kept highly available', tr: 'Kritik bir sistemde yüksek erişilebilirlik' },
@@ -70,8 +72,8 @@ export const work = [
     partner: 'Zoolatech',
     industry: { en: 'Quality management software', tr: 'Kalite yönetimi yazılımı' },
     headline: {
-      en: 'A major performance epic led, and half the production code retired',
-      tr: 'Büyük bir performans iş paketi yönetildi ve üretim kodunun yarısı devreden çıktı',
+      en: 'Half the production code retired, and performance analysed ahead of go-live',
+      tr: 'Üretim kodunun yarısı devreden çıktı, canlıya almadan önce performans analiz edildi',
     },
     summary: {
       en: 'Advanced Quality Event Management (AQEM), with recognised subject-matter expertise on the product.',
@@ -80,8 +82,12 @@ export const work = [
     outcomes: [
       {
         show: true,
-        result: { en: 'Slow spots found and fixed in a major performance epic', tr: 'Büyük bir performans iş paketinde yavaş noktalar bulundu ve giderildi' },
-        how: { en: 'Planned and led the epic', tr: 'İş paketi planlandı ve yönetildi' },
+        result: { en: 'Half as much production code to carry', tr: 'Taşınması gereken üretim kodu yarıya indi' },
+        how: { en: 'Planned and executed the deprecation', tr: 'Devreden çıkarma planlandı ve uygulandı' },
+      },
+      {
+        result: { en: 'Performance analysed and go-live prepared', tr: 'Performans analiz edildi, canlıya alma hazırlandı' },
+        how: { en: 'Planned and led the performance improvement epic', tr: 'Performans iyileştirme iş paketi planlandı ve yönetildi' },
       },
       {
         result: { en: 'A microservice made faster before it reached production', tr: 'Bir mikroservis, üretime çıkmadan hızlandırıldı' },
@@ -90,10 +96,6 @@ export const work = [
       {
         result: { en: 'A team trained to find and fix performance problems in any microservice', tr: 'Ekip, herhangi bir mikroservisteki performans sorunlarını bulup çözecek şekilde eğitildi' },
         how: { en: 'A flash course on identifying and resolving performance problems, database and query optimisation sessions, senior Java interviews', tr: 'Performans sorunlarını bulma ve çözme üzerine hızlı bir kurs, veritabanı ve sorgu iyileştirme oturumları, kıdemli Java görüşmeleri' },
-      },
-      {
-        result: { en: 'Half as much production code to carry', tr: 'Taşınması gereken üretim kodu yarıya indi' },
-        how: { en: 'Planned and executed the deprecation', tr: 'Devreden çıkarma planlandı ve uygulandı' },
       },
       {
         result: { en: 'User-focused epics delivered under strict deadlines', tr: 'Kullanıcı odaklı iş paketleri sıkı takvimde teslim edildi' },

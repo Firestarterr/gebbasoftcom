@@ -119,6 +119,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .case h3 { margin-top: 12px; }
 .featured h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
 .client { font-weight: 700; color: var(--accent-text); margin: 0; }
+.badge { display: inline-block; margin-left: 6px; padding: 1px 9px; border: 1px solid var(--orange); border-radius: 999px; font-size: .72rem; font-weight: 600; color: var(--text); vertical-align: 2px; }
 .context { color: var(--muted); font-size: .83rem; margin: 0; }
 .summary { color: var(--muted); font-size: .9rem; }
 .highlight { border-left: 2px solid var(--orange); padding-left: 12px; margin: 0; font-size: .92rem; line-height: 1.4; }
@@ -147,10 +148,14 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .proof h2 { font-size: 1.15rem; margin-bottom: 16px; }
 .industries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 28px; }
 .industries li { border-top: 2px solid var(--line); padding-top: 10px; }
-.industries h3 { font-size: .83rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-bottom: 2px; }
-.industries p { margin: 0; font-weight: 700; font-size: .98rem; line-height: 1.4; }
-.industries a { color: inherit; text-decoration: none; }
-.industries a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.industries h3 { font-size: .83rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-bottom: 8px; }
+.clients { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Logos sit on white tiles, so any brand colour reads in both light and dark mode. */
+.logo-tile { display: grid; place-items: center; min-width: 84px; height: 52px; padding: 8px 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; color: #1c1e20; text-decoration: none; }
+.logo-tile img { display: block; width: auto; height: auto; max-width: 124px; max-height: 34px; }
+.logo-name { font-weight: 700; font-size: .9rem; line-height: 1.2; text-align: center; }
+a.logo-tile:hover { border-color: var(--orange); }
+a.logo-tile:focus-visible { outline-offset: 2px; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: step; }
 .steps li { counter-increment: step; }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 50%; background: var(--orange); color: var(--on-accent); font-weight: 700; }
@@ -173,9 +178,16 @@ h2 + .note { margin: -12px 0 20px; }
 .about p { max-width: 38em; }
 .about p:last-child { margin-bottom: 0; }
 .about dl { margin: 0; }
+.founder { display: grid; gap: 18px; align-content: start; }
+.founder-photo { margin: 0; }
+.founder-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+.founder-photo figcaption { margin-top: 8px; font-size: .9rem; line-height: 1.35; }
+.founder-photo figcaption b, .founder-photo figcaption span { display: block; }
+.founder-photo figcaption span { color: var(--muted); }
 .about dt { font-weight: 700; margin-top: 12px; }
 .about dt:first-child { margin-top: 0; }
 .about dd { margin: 2px 0 0; color: var(--muted); }
+.about dd a { color: inherit; text-underline-offset: 3px; }
 .about .profile { margin-top: 14px; }
 
 .contact { background: var(--band); color: var(--on-band); border-top: 1px solid var(--band-edge); text-align: center; padding: clamp(48px, 7vw, 80px) 0; }
@@ -199,6 +211,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .quotes { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
   .about-logo { width: 140px; }
+  .founder { grid-template-columns: 160px minmax(0, 1fr); gap: 20px; align-items: start; }
 }
 
 /* The section menu gets its own row, which scrolls sideways, beside the contact button. */
@@ -226,12 +239,15 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .steps li::before { grid-row: span 2; margin: 0; }
   .steps h3 { margin-bottom: 2px; }
   .industries { gap: 12px 16px; }
+  .clients { flex-direction: column; gap: 6px; }
+  .logo-tile { width: 100%; height: 48px; }
   .ready { padding: 16px 18px 2px; }
   .ready li { grid-template-columns: 80px 1fr; column-gap: 12px; padding: 10px 0; }
   .delivered { padding-bottom: 24px; }
   .ledger { grid-auto-columns: 62%; gap: 12px; }
   .ledger b { font-size: 1.7rem; }
   :root .about img.about-logo { display: none; }
+  .founder { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
   .hero .actions { gap: 8px; margin-top: 16px; }
   .hero .button { padding: 9px 15px; font-size: .9rem; }
   .featured .stack { display: none; }
