@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="215 236 565 696">
+  <style>@media (prefers-color-scheme: dark) { .body { fill: #d6dadf } .line { stroke: #d6dadf } }</style>
+  <path d="M325 246 402 297V392M658 246 581 297V392" fill="none" class="line" stroke="#000" stroke-width="10"/>
+  <path class="body" fill="#2b2e31" d="M340 390H643V408L495 573 340 408Z"/>
+  <path fill="#ffcb08" d="M415 490 495 573V922Z"/>
+  <path fill="#f5821f" d="M575 485 495 573V922Z"/>
+  <path class="body" fill="#2b2e31" d="M225 617 408 515 236 648ZM252 692 408 520 317 872ZM770 615 581 515 754 648ZM738 692 583 520 673 872Z"/>
+</svg>

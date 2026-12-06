@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.idea/
+.DS_Store
+# Private: open questions and the AI assistant's project rules. Never published.
+notes.local.mjs
+CLAUDE.md

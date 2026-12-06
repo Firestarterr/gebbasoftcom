@@ -1,0 +1,14 @@
+{
+  "name": "gebbasoft.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "dev:lan": "HOST=0.0.0.0 node serve.mjs",
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

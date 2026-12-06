@@ -1,0 +1,330 @@
+// Page layout. Text does not belong here: it lives in content/.
+
+import { site, meta, ui, hero, readiness, stats, services, industries, steps, aiPractice, testimonials, technologies, about, contact } from '../content/site.mjs';
+import { work } from '../content/work.mjs';
+
+export const LANGS = ['en', 'tr'];
+export const PATHS = { en: '', tr: 'tr/' };
+
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+
+/** Picks the language of a localised value and escapes it. Plain strings pass through. */
+const translator = (lang) => (value) => esc(typeof value === 'string' ? value : value[lang]);
+
+const list = (items, render) => items.map(render).join('\n');
+
+// Runs before the page paints. Follows the system setting until the visitor picks a theme.
+const THEME_SCRIPT = `(function () {
+  var root = document.documentElement, system = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+  function apply() { root.dataset.theme = saved() || (system.matches ? 'dark' : 'light'); }
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', apply);
+  addEventListener('pageshow', apply);
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('[data-theme-toggle]')) return;
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();`;
+
+const ICONS = `<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>`;
+
+/** The logo has a second version for dark backgrounds; CSS shows the one that matches the theme. */
+const themedImage = (root, file, attributes) => {
+  const [name, type] = file.split('.');
+  return `<img class="on-light ${attributes.className ?? ''}" src="${root}assets/${name}.${type}" ${attributes.rest}><img class="on-dark ${attributes.className ?? ''}" src="${root}assets/${name}-dark.${type}" ${attributes.rest}>`;
+};
+
+const resultList = (outcomes, t) => `<ul class="results">
+${list(outcomes, (o) => `<li><strong>${t(o.result)}</strong><span>${t(o.how)}</span></li>`)}
+</ul>`;
+
+const partnerNote = (item, lang) => (item.partner ? `, ${esc(ui.via[lang].replace('{partner}', item.partner))}` : '');
+const caseTop = (item, t, lang) => `  <p class="client">${t(item.client)}</p>
+  <p class="context">${t(item.industry)}${partnerNote(item, lang)}</p>
+  <h3>${t(item.headline)}</h3>`;
+const stack = (item) => `<p class="stack">${item.tags.map(esc).join(', ')}</p>`;
+
+/** The first project, told as a short case study: what changed, then where it started and what we took on. */
+function caseStudy(item, t, lang) {
+  const rest = item.outcomes.slice(4);
+  const moreLabel = (rest.length === 1 ? ui.moreResult : ui.moreResults)[lang].replace('{n}', rest.length);
+  return `<article class="case featured" id="${esc(item.id)}">
+${caseTop(item, t, lang)}
+  <div class="story">
+    <div>
+      <h4>${t(ui.whatChanged)}</h4>
+      ${resultList(item.outcomes.slice(0, 4), t)}
+      ${rest.length ? `<details><summary>${esc(moreLabel)}</summary>\n${resultList(rest, t)}\n</details>` : ''}
+    </div>
+    <div class="start">
+      ${item.start ? `<h4>${t(ui.startedWith)}</h4>\n      <p>${t(item.start)}</p>` : ''}
+      ${item.summary ? `<h4>${t(ui.ourPart)}</h4>\n      <p>${t(item.summary)}</p>` : ''}
+    </div>
+  </div>
+  ${stack(item)}
+</article>`;
+}
+
+/** Every other project: the result as its headline plus one more; context and detail on click. */
+function caseCard(item, t, lang) {
+  const shown = item.outcomes.find((o) => o.show) ?? item.outcomes[0];
+  return `<article class="case" id="${esc(item.id)}">
+${caseTop(item, t, lang)}
+  <p class="highlight">${t(shown.result)}</p>
+  <details><summary>${t(ui.details)}</summary>
+  ${item.summary ? `<p class="summary">${t(item.summary)}</p>` : ''}
+${resultList(item.outcomes, t)}
+  ${stack(item)}
+  </details>
+</article>`;
+}
+
+/** The case study first, then cards. A project without results gets no card (its client can still be named under industries). */
+function workGrid(t, lang) {
+  const [featured, ...others] = work.filter((item) => item.outcomes.length);
+  return `${caseStudy(featured, t, lang)}
+<div class="cases rail">
+${list(others, (item) => caseCard(item, t, lang))}
+</div>`;
+}
+
+/** The results beside the headline, each linked to the project that earned it. */
+function ledger(t) {
+  return list(stats, (s) => {
+    if (s.work && !work.some((item) => item.id === s.work)) throw new Error(`stats: no project called "${s.work}"`);
+    const source = s.work ? `<a href="#${esc(s.work)}">${t(s.client)}</a>` : `<em>${t(s.client)}</em>`;
+    return `      <li><b>${t(s.value)}</b><span>${t(s.label)}</span>${source}</li>`;
+  });
+}
+
+function industryList(t) {
+  // A client is a link only when its project has a card to land on.
+  const clients = (ids) => [...new Map(ids.map((id) => {
+    const item = work.find((entry) => entry.id === id);
+    if (!item) throw new Error(`industries: no project called "${id}"`);
+    return [t(item.client), item.outcomes.length ? id : null];
+  }))].map(([name, id]) => (id ? `<a href="#${esc(id)}">${name}</a>` : name)).join(', ');
+  return list(industries, (group) => `      <li><h3>${t(group.name)}</h3><p>${clients(group.work)}</p></li>`);
+}
+
+function head({ lang, root, title, description }) {
+  return `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16181b">
+<script>${THEME_SCRIPT}</script>
+<link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg">
+<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="${root}assets/styles.css">`;
+}
+
+export function renderPage(lang) {
+  const t = translator(lang);
+  const root = lang === 'en' ? '' : '../';
+  const other = lang === 'en' ? 'tr' : 'en';
+  const otherHref = lang === 'en' ? 'tr/' : '../';
+  const pageUrl = `${site.url}/${PATHS[lang]}`;
+  const mailto = `mailto:${esc(site.email)}`;
+
+  const structuredData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: site.name,
+    url: site.url,
+    email: site.email,
+    logo: `${site.url}/assets/logo.png`,
+    foundingDate: String(site.founded),
+    knowsAbout: ['AI readiness', 'AI-assisted software engineering', 'SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades'],
+    founder: { '@type': 'Person', name: site.founder, sameAs: site.linkedin },
+    address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
+  }).replace(/</g, '\\u003c');
+
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+${head({ lang, root, title: meta.title[lang], description: meta.description[lang] })}
+<link rel="canonical" href="${pageUrl}">
+${list(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${PATHS[l]}">`)}
+<link rel="alternate" hreflang="x-default" href="${site.url}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${pageUrl}">
+<meta property="og:title" content="${t(meta.title)}">
+<meta property="og:description" content="${t(meta.description)}">
+<meta property="og:image" content="${site.url}/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${structuredData}</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><img class="on-light" src="${root}assets/logo.png" alt="" width="900" height="766" loading="lazy" decoding="async"><img class="on-dark" src="${root}assets/backdrop-dark.jpg" alt="" width="1500" height="1125" loading="lazy" decoding="async"></div>
+<a class="skip" href="#main">${t(ui.skip)}</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main">${themedImage(root, 'mark.svg', { rest: 'alt="" width="26" height="32"' })}<span><b>GEBBA</b><i>SOFT</i></span></a>
+    <nav class="menu" aria-label="${t(ui.sections)}">
+${list(Object.entries(ui.nav), ([id, label]) => `      <a href="#${id}">${t(label)}</a>`)}
+    </nav>
+    <div class="tools">
+      <a class="lang" href="${otherHref}" lang="${other}" hreflang="${other}">${t(ui.switchTo)}</a>
+      <button class="theme" type="button" data-theme-toggle aria-label="${t(ui.themeToggle)}" title="${t(ui.themeToggle)}">${ICONS}</button>
+    </div>
+    <a class="button cta" href="#contact">${t(ui.talk)}</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>${t(hero.title)}</h1>
+      <p class="lead">${t(hero.lead)}</p>
+      <p class="actions">
+        <a class="button" href="#contact">${t(hero.primaryCta)}</a>
+        <a class="button ghost" href="#work">${t(hero.secondaryCta)}</a>
+      </p>
+    </div>
+    <div class="ready">
+      <h2>${t(ui.readyTitle)}</h2>
+      <ul>
+${list(readiness, (r) => `        <li><b>${t(r.label)}</b><span>${t(r.text)}</span></li>`)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="delivered">
+  <div class="wrap">
+    <h2>${t(ui.resultsTitle)}</h2>
+    <ul class="ledger rail">
+${ledger(t)}
+    </ul>
+  </div>
+</section>
+
+<section id="industries" class="proof">
+  <div class="wrap">
+    <h2>${t(ui.industriesTitle)}</h2>
+    <ul class="industries">
+${industryList(t)}
+    </ul>
+  </div>
+</section>
+
+<section id="work" class="block tinted">
+  <div class="wrap">
+    <h2>${t(ui.workTitle)}</h2>
+${workGrid(t, lang)}
+  </div>
+</section>
+
+<section id="services" class="block">
+  <div class="wrap">
+    <h2>${t(ui.servicesTitle)}</h2>
+    <ul class="services">
+${list(services, (s) => `      <li${s.featured ? ' class="featured-service"' : ''}><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)}
+    </ul>
+  </div>
+</section>
+
+<section id="ai" class="block tinted">
+  <div class="wrap">
+    <h2>${t(ui.aiTitle)}</h2>
+    <p class="note">${t(aiPractice.lead)}</p>
+    <ul class="ai-uses rail">
+${list(aiPractice.items, (i) => `      <li><h3>${t(i.title)}</h3><p>${t(i.text)}</p></li>`)}
+    </ul>
+  </div>
+</section>
+
+<section id="process" class="block">
+  <div class="wrap">
+    <h2>${t(ui.processTitle)}</h2>
+    <ol class="steps">
+${list(steps, (s) => `      <li><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)}
+    </ol>
+  </div>
+</section>
+
+<section id="clients-say" class="block tinted">
+  <div class="wrap">
+    <h2>${t(ui.testimonialsTitle)}</h2>
+    ${ui.testimonialsNote[lang] ? `<p class="note">${t(ui.testimonialsNote)}</p>` : ''}
+    <div class="quotes rail">
+${list(testimonials, (q) => `      <figure><blockquote lang="en">${esc(q.quote)}</blockquote><figcaption><b>${esc(q.name)}</b><span>${t(q.role)}</span></figcaption></figure>`)}
+    </div>
+    <p class="more"><a href="${esc(site.recommendations)}" rel="noopener">${t(ui.allReferences)}</a></p>
+  </div>
+</section>
+
+<section id="technology" class="block">
+  <div class="wrap">
+    <h2>${t(ui.technologyTitle)}</h2>
+    <ul class="technologies">
+${list(technologies, (group) => `      <li><h3>${t(group.name)}</h3><p>${group.items.map(esc).join(', ')}</p></li>`)}
+    </ul>
+  </div>
+</section>
+
+<section id="about" class="block tinted">
+  <div class="wrap about">
+    ${themedImage(root, 'logo.png', { className: 'about-logo', rest: `alt="${esc(site.name)}" width="900" height="766" loading="lazy"` })}
+    <div>
+      <h2>${t(ui.aboutTitle)}</h2>
+${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
+    </div>
+    <dl>
+      <dt>${t(ui.founded)}</dt>
+      <dd>${site.founded}</dd>
+      <dt>${t(ui.basedIn)}</dt>
+      <dd>${t(site.location)}</dd>
+      <dt>${t(ui.worksIn)}</dt>
+      <dd>${t(about.languages)}</dd>
+      <dd class="profile"><a href="${esc(site.linkedin)}" rel="noopener">${t(ui.founderProfile)}</a></dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>${t(contact.title)}</h2>
+    <p>${t(contact.text)}</p>
+    <p class="actions"><a class="button" href="${mailto}">${t(ui.email)}</a></p>
+    <p class="address"><a href="${mailto}">${esc(site.email)}</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© ${site.founded} ${esc(site.name)}</span>
+    <span>${t(site.location)}</span>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+/** GitHub Pages serves this for any unknown address, so its links are root-absolute. */
+export function renderNotFound() {
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ lang: 'en', root: '/', title: `404 | ${site.name}`, description: ui.notFound.en })}
+<meta name="robots" content="noindex">
+</head>
+<body class="not-found">
+<main>
+  ${themedImage('/', 'logo.png', { rest: `alt="${esc(site.name)}" width="300" height="255"` })}
+${list(LANGS, (l) => `  <p lang="${l}">${esc(ui.notFound[l])} <a href="/${PATHS[l]}">${esc(ui.home[l])}</a></p>`)}
+</main>
+</body>
+</html>
+`;
+}
