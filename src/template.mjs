@@ -200,8 +200,7 @@ ${list(readiness, (r) => `        <li><b>${t(r.label)}</b><span>${t(r.text)}</sp
 
 <section class="delivered">
   <div class="wrap">
-    <h2>${t(ui.resultsTitle)}</h2>
-    <ul class="ledger rail">
+    <ul class="ledger rail" aria-label="${t(ui.resultsLabel)}">
 ${ledger(t)}
     </ul>
   </div>

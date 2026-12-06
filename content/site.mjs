@@ -34,7 +34,7 @@ export const ui = {
   },
   talk: { en: 'Talk to us', tr: 'Bize ulaşın' },
   readyTitle: { en: 'What AI readiness covers', tr: 'Yapay zekâ hazırlığı neleri kapsar' },
-  resultsTitle: { en: 'Readiness work already delivered', tr: 'Teslim ettiğimiz hazırlık çalışmaları' },
+  resultsLabel: { en: 'Selected results', tr: 'Seçilmiş sonuçlar' },
   startedWith: { en: 'Where it started', tr: 'Başlangıç noktası' },
   ourPart: { en: 'What we took on', tr: 'Üstlendiklerimiz' },
   whatChanged: { en: 'What changed', tr: 'Ne değişti' },
