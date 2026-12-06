@@ -117,7 +117,7 @@ function industryList(t, root) {
       : `<span>${name}</span>`;
     const css = client.logo ? 'logo-tile' : 'logo-tile logo-name';
     const box = project?.outcomes.length ? `<a class="${css}" href="#${esc(client.work)}">${inner}</a>` : `<span class="${css}">${inner}</span>`;
-    return `<div class="logo-item">${box}${client.partner ? `<span class="badge tile-badge">${t(ui.partnerBadge)}</span>` : ''}</div>`;
+    return `<div class="logo-item">${client.partner ? `<span class="badge tile-badge">${t(ui.partnerBadge)}</span>` : ''}${box}</div>`;
   };
   return list(industries, (group) => `      <li><h3>${t(group.name)}</h3><div class="clients">${group.clients.map(tile).join('')}</div></li>`);
 }

@@ -119,7 +119,7 @@ test('search basics: titles, descriptions, canonical, hreflang, social tags, str
 test('Borusan CAT is shown as a partner in Industries too', () => {
   for (const page of pages) {
     const industries = read(page).match(/<section id="industries"[\s\S]*?<\/section>/)[0];
-    assert.match(industries, /<img src="[^"]*borusan-cat\.svg"[^>]*>(<\/a>|<\/span>)<span class="badge tile-badge">/, `${page}: partner label under the Borusan CAT logo`);
+    assert.match(industries, /<span class="badge tile-badge">[^<]*<\/span><(a|span) class="logo-tile"[^>]*>(<img src="[^"]*borusan-cat\.svg")/, `${page}: partner label above the Borusan CAT logo`);
   }
 });
 

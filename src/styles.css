@@ -133,7 +133,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .case h3 { margin-top: 12px; }
 .featured h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
 .client { font-weight: 700; color: var(--accent-text); margin: 0; }
-.badge { display: inline-block; margin-left: 6px; padding: 1px 9px; border: 1px solid var(--orange); border-radius: 999px; font-size: .72rem; font-weight: 600; color: var(--text); vertical-align: 2px; }
+.badge { display: inline-block; margin-left: 8px; padding: 3px 12px; background: var(--orange); border: 1px solid var(--orange); border-radius: 999px; font-size: .85rem; font-weight: 700; color: var(--on-accent); vertical-align: 1px; }
 .context { color: var(--muted); font-size: .83rem; margin: 0; }
 .summary { color: var(--muted); font-size: .9rem; }
 .highlight { border-left: 2px solid var(--orange); padding-left: 12px; margin: 0; font-size: .92rem; line-height: 1.4; }
@@ -168,7 +168,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .logo-tile { display: grid; place-items: center; min-width: 84px; height: 52px; padding: 8px 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; color: #1c1e20; text-decoration: none; }
 .logo-tile img { display: block; width: auto; height: auto; max-width: 124px; max-height: 34px; }
 .logo-item { display: grid; justify-items: start; gap: 5px; align-content: start; }
-.tile-badge { margin-left: 2px; }
+.tile-badge { margin-left: 0; font-size: .9rem; padding: 4px 14px; }
+/* The partner's tile stands out: orange frame, and its label spans the tile's width. */
+.logo-item:has(.tile-badge) .logo-tile { border: 2px solid var(--orange); }
+.logo-item:has(.tile-badge) { justify-items: stretch; text-align: center; }
 .logo-name { font-weight: 700; font-size: .9rem; line-height: 1.2; text-align: center; }
 a.logo-tile:hover { border-color: var(--orange); }
 a.logo-tile:focus-visible { outline-offset: 2px; }
