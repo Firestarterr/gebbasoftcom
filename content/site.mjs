@@ -222,7 +222,6 @@ export const industries = [
     clients: [
       { name: 'Turkcell', logo: 'turkcell.png', work: 'turkcell-slcm' },
       { name: 'Ooredoo Qatar', logo: 'ooredoo.svg', work: 'ooredoo-sscm' },
-      { name: 'Avea', logo: 'avea.svg' },
     ],
   },
   { name: { en: 'Quality management', tr: 'Kalite yönetimi' }, clients: [{ name: 'MasterControl', logo: 'mastercontrol.png', work: 'mastercontrol' }] },
