@@ -73,11 +73,11 @@ test('the first screen leads with AI readiness, then results, and names no techn
   }
 });
 
-test('an unconfirmed vulnerability count is never shown, and the AI section is there', () => {
+test('an unconfirmed vulnerability count is never shown, and the removed AI section stays off', () => {
   for (const page of pages) {
     const html = read(page);
     assert.doesNotMatch(html, /200\+|200’den|CVEs eliminated/, `${page}: the 200+ CVE figure could not be confirmed (owner, 2026-12-06)`);
-    assert.match(html, /<section id="ai"/, `${page}: no AI section`);
+    assert.doesNotMatch(html, /<section id="ai"/, `${page}: the owner removed this section (2026-12-07)`);
   }
 });
 

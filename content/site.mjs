@@ -58,7 +58,6 @@ export const ui = {
   moreResult: { en: '1 more result', tr: '1 sonuç daha' },
   moreResults: { en: '{n} more results', tr: '{n} sonuç daha' },
   servicesTitle: { en: 'What we do', tr: 'Neler yapıyoruz' },
-  aiTitle: { en: 'How we use AI ourselves', tr: 'Yapay zekâyı kendi işimizde nasıl kullanıyoruz' },
   industriesTitle: { en: 'Trusted by', tr: 'Bize güvenenler' },
   processTitle: { en: 'How we work', tr: 'Nasıl çalışırız' },
   testimonialsTitle: { en: 'What client teams say', tr: 'Müşteri ekipleri ne diyor' },
@@ -260,32 +259,6 @@ export const steps = [
     text: { en: 'We pass on what we learn through hands-on teaching.', tr: 'Öğrendiklerimizi uygulamalı eğitimle ekibinize aktarırız.' },
   },
 ];
-
-// The AI-enabled side of the company. Only describe practice that is true; add no numbers or results here.
-export const aiPractice = {
-  lead: {
-    en: 'AI-assisted engineering with Claude is part of our daily toolkit, and it is how we help your team work the same way.',
-    tr: 'Claude ile yapay zekâ destekli mühendislik günlük araçlarımızdandır; ekibinizin de aynı şekilde çalışmasına bu yolla yardım ederiz.',
-  },
-  items: [
-    {
-      title: { en: 'Code review', tr: 'Kod inceleme' },
-      text: { en: 'AI helps us review code before it ships.', tr: 'Yapay zekâ, kodu canlıya çıkmadan önce incelememize yardım eder.' },
-    },
-    {
-      title: { en: 'Debugging', tr: 'Hata ayıklama' },
-      text: { en: 'AI helps us trace a problem to its cause.', tr: 'Yapay zekâ, bir sorunun nedenine inmemize yardım eder.' },
-    },
-    {
-      title: { en: 'Architecture decisions', tr: 'Mimari kararlar' },
-      text: { en: 'AI is our second opinion on a design before we commit to it.', tr: 'Yapay zekâ, bir tasarıma karar vermeden önce başvurduğumuz ikinci görüştür.' },
-    },
-    {
-      title: { en: 'Your team', tr: 'Ekibiniz' },
-      text: { en: 'We pass the same habits on through hands-on teaching, so your people use AI daily.', tr: 'Aynı alışkanlıkları uygulamalı eğitimle aktarırız; ekibiniz yapay zekâyı her gün kullanır.' },
-    },
-  ],
-};
 
 // LinkedIn recommendations. Quotes stay word for word, in both languages; mark cuts with "…".
 // The role says how each person knew the work; keep it true.

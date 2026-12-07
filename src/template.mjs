@@ -1,6 +1,6 @@
 // Page layout. Text does not belong here: it lives in content/.
 
-import { site, meta, ui, hero, readiness, stats, services, industries, steps, aiPractice, testimonials, technologies, about, contact, card } from '../content/site.mjs';
+import { site, meta, ui, hero, readiness, stats, services, industries, steps, testimonials, technologies, about, contact, card } from '../content/site.mjs';
 import { work } from '../content/work.mjs';
 import { qrSvg } from './qr.mjs';
 
@@ -293,17 +293,7 @@ ${list(services, (s) => `      <li${s.featured ? ' class="featured-service"' : '
   </div>
 </section>
 
-<section id="ai" class="block tinted">
-  <div class="wrap">
-    <h2>${t(ui.aiTitle)}</h2>
-    <p class="note">${t(aiPractice.lead)}</p>
-    <ul class="ai-uses rail">
-${list(aiPractice.items, (i) => `      <li><h3>${t(i.title)}</h3><p>${t(i.text)}</p></li>`)}
-    </ul>
-  </div>
-</section>
-
-<section id="process" class="block">
+<section id="process" class="block tinted">
   <div class="wrap">
     <h2>${t(ui.processTitle)}</h2>
     <ol class="steps">
@@ -312,7 +302,7 @@ ${list(steps, (s) => `      <li><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)
   </div>
 </section>
 
-<section id="clients-say" class="block tinted">
+<section id="clients-say" class="block">
   <div class="wrap">
     <h2>${t(ui.testimonialsTitle)}</h2>
     ${ui.testimonialsNote[lang] ? `<p class="note">${t(ui.testimonialsNote)}</p>` : ''}
@@ -323,7 +313,7 @@ ${list(testimonials, (q) => `      <figure><blockquote lang="en">${esc(q.quote)}
   </div>
 </section>
 
-<section id="technology" class="block">
+<section id="technology" class="block tinted">
   <div class="wrap">
     <h2>${t(ui.technologyTitle)}</h2>
     <ul class="technologies">
@@ -332,7 +322,7 @@ ${list(technologies, (group) => `      <li><h3>${t(group.name)}</h3><p>${group.i
   </div>
 </section>
 
-<section id="about" class="block tinted">
+<section id="about" class="block">
   <div class="wrap about">
     ${themedImage(root, 'logo.png', { className: 'about-logo', rest: `alt="${esc(site.name)}" width="900" height="766" loading="lazy"` })}
     <div>

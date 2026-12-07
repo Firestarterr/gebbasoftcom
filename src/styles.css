@@ -154,10 +154,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 /* services, industries, steps, technologies */
 .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; }
-.services li, .technologies li, .ai-uses li { border-top: 2px solid var(--line); padding-top: 14px; }
+.services li, .technologies li { border-top: 2px solid var(--line); padding-top: 14px; }
 .services .featured-service { grid-column: 1 / -1; border-top-color: var(--orange); }
 .featured-service p { max-width: 52em; font-size: 1rem; color: var(--text); }
-.services p, .steps p, .technologies p, .ai-uses p { color: var(--muted); margin: 0; font-size: .93rem; }
+.services p, .steps p, .technologies p { color: var(--muted); margin: 0; font-size: .93rem; }
 .proof { padding: 28px 0 32px; border-top: 1px solid var(--line); }
 .proof h2 { font-size: 1.15rem; margin-bottom: 16px; }
 .industries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 28px; }
@@ -178,9 +178,8 @@ a.logo-tile:focus-visible { outline-offset: 2px; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: step; }
 .steps li { counter-increment: step; }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 50%; background: var(--orange); color: var(--on-accent); font-weight: 700; }
-.technologies, .ai-uses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 32px; }
-.technologies h3, .ai-uses h3 { font-size: 1rem; }
-#ai .note { margin: -12px 0 22px; max-width: 46em; }
+.technologies { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 32px; }
+.technologies h3 { font-size: 1rem; }
 
 /* what client teams say */
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -239,7 +238,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
   .services { grid-template-columns: repeat(2, 1fr); }
   .cases > .case { flex-basis: calc((100% - 16px) / 2); }
-  .industries, .steps, .technologies, .ai-uses, .ledger { grid-template-columns: repeat(2, 1fr); }
+  .industries, .steps, .technologies, .ledger { grid-template-columns: repeat(2, 1fr); }
   .quotes { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
   .about-logo { width: 140px; }
@@ -284,7 +283,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .hero .button { padding: 9px 15px; font-size: .9rem; }
   .featured .stack { display: none; }
   .technologies { gap: 16px; }
-  .ai-uses { grid-auto-columns: 64%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
