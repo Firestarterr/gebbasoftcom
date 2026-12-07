@@ -130,6 +130,7 @@ function head({ lang, root, title, description }) {
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16181b">
 <script>${THEME_SCRIPT}</script>
+<link rel="icon" href="${root}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="${root}assets/styles.css">`;
