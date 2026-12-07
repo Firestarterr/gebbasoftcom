@@ -15,8 +15,6 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/msayilgan/',
   recommendations: 'https://www.linkedin.com/in/msayilgan/details/recommendations/',
   location: { en: 'Istanbul, Türkiye', tr: 'İstanbul, Türkiye' },
-  // Companies Gebbasoft is a partner of (owner, 2026-12-06). `work` is the project id it links to.
-  partnerOf: [{ name: 'Borusan CAT', work: 'borusan-cat' }],
 };
 
 export const meta = {
@@ -73,7 +71,6 @@ export const ui = {
   worksIn: { en: 'We work in', tr: 'Çalışma dilleri' },
   founderProfile: { en: 'Our founder on LinkedIn', tr: 'Kurucumuzun LinkedIn profili' },
   partnerBadge: { en: 'Our partner', tr: 'İş ortağımız' },
-  partnerOf: { en: 'Partner of', tr: 'İş ortağı olduğumuz kurum' },
   themeToggle: { en: 'Switch between light and dark mode', tr: 'Açık ve koyu tema arasında geçiş yap' },
   email: { en: 'Send an email', tr: 'E-posta gönderin' },
   call: { en: 'Call', tr: 'Arayın' },

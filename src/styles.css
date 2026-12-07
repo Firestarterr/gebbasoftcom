@@ -200,8 +200,6 @@ h2 + .note { margin: -12px 0 20px; }
 .about dt { font-weight: 700; margin-top: 12px; }
 .about dt:first-child { margin-top: 0; }
 .about dd { margin: 2px 0 0; color: var(--muted); }
-.about dd a { color: inherit; text-underline-offset: 3px; }
-.about .profile { margin-top: 14px; }
 
 .contact { background: var(--band); color: var(--on-band); border-top: 1px solid var(--band-edge); text-align: center; padding: clamp(48px, 7vw, 80px) 0; }
 .contact h2 { margin-bottom: 12px; }

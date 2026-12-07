@@ -345,9 +345,6 @@ ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
       <dd>${t(site.location)}</dd>
       <dt>${t(ui.worksIn)}</dt>
       <dd>${t(about.languages)}</dd>
-      <dt>${t(ui.partnerOf)}</dt>
-      <dd>${site.partnerOf.map((p) => (work.some((w) => w.id === p.work && w.outcomes.length) ? `<a href="#${esc(p.work)}">${esc(p.name)}</a>` : esc(p.name))).join(', ')}</dd>
-      <dd class="profile"><a href="${esc(site.linkedin)}" rel="me noopener">${t(ui.founderProfile)}</a></dd>
     </dl>
   </div>
 </section>

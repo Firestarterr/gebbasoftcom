@@ -126,7 +126,6 @@ test('Borusan CAT is shown as a partner in Industries too', () => {
 test('Borusan CAT is shown as a partner, in both languages', () => {
   assert.match(read('index.html'), /class="badge">Our partner<\/span>/, 'English partner badge');
   assert.match(read('tr/index.html'), /class="badge">İş ortağımız<\/span>/, 'Turkish partner badge');
-  for (const page of pages) assert.match(read(page), /<dt>(Partner of|İş ortağı olduğumuz kurum)<\/dt>\s*<dd><a href="#borusan-cat">Borusan CAT<\/a>/, `${page}: partner line in About`);
 });
 
 test('private details and internal notes stay off the site', () => {
