@@ -284,24 +284,6 @@ ${workGrid(t, lang)}
   </div>
 </section>
 
-<section id="services" class="block">
-  <div class="wrap">
-    <h2>${t(ui.servicesTitle)}</h2>
-    <ul class="services">
-${list(services, (s) => `      <li${s.featured ? ' class="featured-service"' : ''}><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)}
-    </ul>
-  </div>
-</section>
-
-<section id="process" class="block tinted">
-  <div class="wrap">
-    <h2>${t(ui.processTitle)}</h2>
-    <ol class="steps">
-${list(steps, (s) => `      <li><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)}
-    </ol>
-  </div>
-</section>
-
 <section id="clients-say" class="block">
   <div class="wrap">
     <h2>${t(ui.testimonialsTitle)}</h2>
@@ -310,6 +292,24 @@ ${list(steps, (s) => `      <li><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)
 ${list(testimonials, (q) => `      <figure><blockquote lang="en">${esc(q.quote)}</blockquote><figcaption><b>${esc(q.name)}</b><span>${t(q.role)}</span></figcaption></figure>`)}
     </div>
     <p class="more"><a href="${esc(site.recommendations)}" rel="noopener">${t(ui.allReferences)}</a></p>
+  </div>
+</section>
+
+<section id="services" class="block tinted">
+  <div class="wrap">
+    <h2>${t(ui.servicesTitle)}</h2>
+    <ul class="services">
+${list(services, (s) => `      <li${s.featured ? ' class="featured-service"' : ''}><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)}
+    </ul>
+  </div>
+</section>
+
+<section id="process" class="block">
+  <div class="wrap">
+    <h2>${t(ui.processTitle)}</h2>
+    <ol class="steps">
+${list(steps, (s) => `      <li><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)}
+    </ol>
   </div>
 </section>
 
