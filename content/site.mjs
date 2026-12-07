@@ -332,8 +332,8 @@ export const about = {
 export const contact = {
   title: { en: 'Which result do you need?', tr: 'Hangi sonuca ihtiyacınız var?' },
   text: {
-    en: 'A plan for AI, a new product, an ageing system, a long vulnerability report, a cloud deadline. Start with the problem.',
-    tr: 'Yapay zekâ için bir plan, yeni bir ürün, yaşlanan bir sistem, uzun bir güvenlik açığı raporu, yaklaşan bir bulut tarihi. Sorunla başlayalım.',
+    en: 'Need a plan for AI, or a new product? Maybe your screens and reports take too long, an old system is holding you back, or your security report keeps growing. Tell us the problem and we will start there.',
+    tr: 'Yapay zekâ için bir plana ya da yeni bir ürüne mi ihtiyacınız var? Belki ekranlarınız ve raporlarınız çok yavaş açılıyor, eski sisteminiz sizi geride tutuyor ya da güvenlik raporunuzdaki açıklar birikiyor. Sorunu anlatın, oradan başlayalım.',
   },
 };
 
