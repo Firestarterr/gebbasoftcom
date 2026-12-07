@@ -252,7 +252,7 @@ export const steps = [
     text: { en: 'We agree on the result you need before choosing the technology.', tr: 'Teknolojiyi seçmeden önce ihtiyaç duyduğunuz sonucu netleştiririz.' },
   },
   {
-    title: { en: 'Most lovable product', tr: 'En sevilesi ürün' },
+    title: { en: 'Minimum lovable product', tr: 'Minimum sevilebilir ürün' },
     text: { en: 'The smallest solution people will love goes in front of users early.', tr: 'Kullanıcıların seveceği en küçük çözüm erkenden kullanıma açılır.' },
   },
   {
