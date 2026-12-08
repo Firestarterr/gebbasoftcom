@@ -128,8 +128,18 @@ test('Borusan CAT is shown as a partner, in both languages', () => {
   assert.match(read('tr/index.html'), /class="badge">İş ortağımız<\/span>/, 'Turkish partner badge');
 });
 
+test('llms.txt follows the format and carries the page content', () => {
+  const text = read('llms.txt');
+  assert.match(text, /^# Gebbasoft\n\n> \S/, 'a title, then the summary');
+  for (const item of work) assert.equal(text.includes(`: ${item.headline.en}\n`), item.outcomes.length > 0, `${item.id}: listed only when it has results`);
+  const links = text.slice(text.indexOf('\n## '));
+  assert.ok(links.split('\n').filter(Boolean).every((line) => /^(## |- \[[^\]]+\]\(https:\/\/)/.test(line)), '"##" sections hold only links');
+  assert.match(text, /^- NDA protected: your code and data stay yours \(every engagement\)$/m);
+  assert.doesNotMatch(text, /Avea|200\+|&amp;|&#39;/);
+});
+
 test('private details and internal notes stay off the site', () => {
-  for (const page of pages) {
+  for (const page of [...pages, 'llms.txt']) {
     const html = read(page);
     // The owner asked for this one number to be shown (2026-12-06); any other phone number is private.
     const phones = [...html.matchAll(/tel:\+?[\d]+|\+90[\s\d]{8,}/g)].map(([m]) => m.replace(/\D/g, ''));

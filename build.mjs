@@ -5,7 +5,7 @@ import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import * as siteContent from './content/site.mjs';
 import * as workContent from './content/work.mjs';
-import { LANGS, PATHS, renderPage, renderNotFound, renderCard, renderVcard, renderQr } from './src/template.mjs';
+import { LANGS, PATHS, renderPage, renderNotFound, renderCard, renderVcard, renderQr, renderLlms } from './src/template.mjs';
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -50,6 +50,7 @@ await writeFile(`${dist}${siteContent.card.vcfFile}`, renderVcard());
 await writeFile(`${dist}${siteContent.card.qrFile}`, renderQr('en').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" '));
 
 const { url } = siteContent.site;
+await writeFile(`${dist}llms.txt`, renderLlms());
 await writeFile(`${dist}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${url}/sitemap.xml\n`);
 // The date of the last commit is when the content last changed; fall back to today outside a git checkout.
 let lastmod = new Date().toISOString().slice(0, 10);

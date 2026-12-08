@@ -405,6 +405,81 @@ export function renderVcard({ compact = false } = {}) {
 /** The QR code on the card holds a short vCard itself, so a phone camera can save the contact without opening any web page. */
 export const renderQr = (lang = 'en', className = 'qr') => qrSvg(renderVcard({ compact: true }), { label: card.qrLabel[lang], className });
 
+/**
+ * /llms.txt (llmstxt.org): the English page as plain Markdown, for AI tools.
+ * Built from the same content as the page, and shows nothing the page does not.
+ * The format keeps "##" for lists of links, so the content sits under "###" above them.
+ */
+export function renderLlms() {
+  const en = (value) => (typeof value === 'string' ? value : value.en);
+  const project = (item) => [
+    `#### ${en(item.client)}: ${en(item.headline)}`,
+    '',
+    `${en(item.industry)}${item.partner ? `, ${ui.via.en.replace('{partner}', item.partner)}` : ''}${item.ourPartner ? ` · ${ui.partnerBadge.en}` : ''}`,
+    ...(item.start ? ['', `${ui.startedWith.en}: ${en(item.start)}`] : []),
+    ...(item.summary ? ['', `${item.start ? `${ui.ourPart.en}: ` : ''}${en(item.summary)}`] : []),
+    '',
+    ...item.outcomes.map((o) => `- ${en(o.result)}. ${en(o.how)}.`),
+    '',
+    `${ui.technologyTitle.en}: ${item.tags.join(', ')}`,
+  ].join('\n');
+  const client = (c) => `${en(c.name)}${c.partner ? ` (${ui.partnerBadge.en.toLowerCase()})` : ''}`;
+
+  return `# ${site.name}
+
+> ${meta.description.en}
+
+${about.paragraphs.map(en).join('\n\n')}
+
+- ${ui.founded.en}: ${site.founded}
+- ${ui.basedIn.en}: ${en(site.location)}
+- ${ui.worksIn.en}: ${en(about.languages)}
+${list(stats.filter((s) => s.value.en === 'NDA'), (s) => `- ${s.value.en} ${s.label.en} (${s.client.en.toLowerCase()})`)}
+
+### ${ui.readyTitle.en}
+
+${list(readiness, (r) => `- ${en(r.label)}: ${en(r.text)}`)}
+
+### ${ui.servicesTitle.en}
+
+${list(services, (s) => `- ${en(s.title)}: ${en(s.text)}`)}
+
+### ${ui.workTitle.en}
+
+${work.filter((item) => item.outcomes.length).map(project).join('\n\n')}
+
+### ${ui.industriesTitle.en}
+
+${list(industries, (group) => `- ${en(group.name)}: ${group.clients.map(client).join(', ')}`)}
+
+### ${ui.testimonialsTitle.en}
+
+${testimonials.map((q) => `> ${q.quote}\n\n${q.name}, ${en(q.role)}`).join('\n\n')}
+
+### ${ui.processTitle.en}
+
+${steps.map((s, i) => `${i + 1}. ${en(s.title)}: ${en(s.text)}`).join('\n')}
+
+### ${ui.technologyTitle.en}
+
+${list(technologies, (group) => `- ${en(group.name)}: ${group.items.join(', ')}`)}
+
+### ${contact.title.en}
+
+${contact.text.en}
+
+- ${card.email.en}: ${site.email}
+- ${card.call.en}: ${site.phone.display}
+
+## Links
+
+- [${site.name}](${site.url}/)
+- [${site.name}, ${ui.switchTo.en}](${site.url}/${PATHS.tr})
+- [${ui.founderProfile.en}](${site.linkedin})
+- [${ui.allReferences.en}](${site.recommendations})
+`;
+}
+
 /** The digital business card. One short page; kept out of search results, shared by link or QR code. */
 export function renderCard(lang) {
   const t = translator(lang);
