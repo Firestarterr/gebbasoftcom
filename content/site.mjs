@@ -20,12 +20,12 @@ export const site = {
 export const meta = {
   // Search results show these: say what the company does, in the words people search for.
   title: {
-    en: 'Gebbasoft | AI readiness and software engineering consultancy',
-    tr: 'Gebbasoft | Yapay zekâ hazırlığı ve yazılım danışmanlığı',
+    en: 'Gebbasoft | Software engineering and consultancy in Istanbul',
+    tr: 'Gebbasoft | İstanbul’da yazılım mühendisliği ve danışmanlık',
   },
   description: {
-    en: 'Gebbasoft, founded by Murat Can Sayılgan, is an AI-enabled software company in Istanbul: AI readiness, modernisation, database performance and cloud delivery.',
-    tr: 'Murat Can Sayılgan tarafından kurulan Gebbasoft, İstanbul merkezli bir yazılım şirketidir: yapay zekâ hazırlığı, modernizasyon, veritabanı performansı ve bulut teslimatı.',
+    en: 'Gebbasoft, founded by Murat Can Sayılgan, is a software company in Istanbul: application development, modernisation, database performance and cloud delivery.',
+    tr: 'Murat Can Sayılgan tarafından kurulan Gebbasoft, İstanbul merkezli bir yazılım şirketidir: uygulama geliştirme, modernizasyon, veritabanı performansı ve bulut teslimatı.',
   },
   imageAlt: {
     en: 'The Gebbasoft logo, a stylised insect under the company name, on a glass office wall',
@@ -43,8 +43,8 @@ export const ui = {
     about: { en: 'About', tr: 'Hakkımızda' },
   },
   talk: { en: 'Talk to us', tr: 'Bize ulaşın' },
-  mailSubjectAi: { en: 'Talking about AI readiness', tr: 'Yapay zekâ hazırlığı hakkında' },
-  readyTitle: { en: 'What AI readiness covers', tr: 'Yapay zekâ hazırlığı neleri kapsar' },
+  mailSubject: { en: 'A software project', tr: 'Bir yazılım projesi hakkında' },
+  engagementTitle: { en: 'What an engagement covers', tr: 'Bir çalışma neleri kapsar' },
   resultsLabel: { en: 'Selected results', tr: 'Seçilmiş sonuçlar' },
   startedWith: { en: 'Where it started', tr: 'Başlangıç noktası' },
   ourPart: { en: 'What we took on', tr: 'Üstlendiklerimiz' },
@@ -77,50 +77,38 @@ export const ui = {
   home: { en: 'Back to the home page', tr: 'Ana sayfaya dön' },
 };
 
-// The first screen leads with AI readiness.
-// No tool or product names here, and no AI client results until a real one is written down in work.mjs.
+// The title, description and headline are about software engineering; AI is mentioned as a supporting point.
+// No tool or product names here.
 export const hero = {
   title: {
-    en: 'Get your company ready for AI.',
-    tr: 'Şirketinizi yapay zekâya hazırlayın.',
+    en: 'Make your software faster, safer and easier to change.',
+    tr: 'Yazılımınızı hızlandırın, güvenli ve kolay geliştirilir hâle getirin.',
   },
   lead: {
-    en: 'Gebbasoft is an AI-enabled software company. We find where AI will pay off in your business, get your systems, data and teams ready for it, and build it with you.',
-    tr: 'Gebbasoft, yapay zekâyı günlük mühendislik çalışmasının parçası yapmış bir yazılım şirketidir. Yapay zekânın işinizde nerede karşılık vereceğini bulur, sistemlerinizi, verinizi ve ekiplerinizi buna hazırlar ve sizinle birlikte hayata geçiririz.',
+    en: 'Gebbasoft is a software company. We build business applications, modernise the ones you already run, and fix the slow queries and services behind them. We also help you put AI to work where it pays off.',
+    tr: 'Gebbasoft bir yazılım şirketidir. İş uygulamaları geliştirir, elinizdekileri modernleştirir ve arkalarındaki yavaş sorgu ve servisleri düzeltiriz. Yapay zekâyı işinize yarayacağı yerde kullanmanıza da yardım ederiz.',
   },
-  primaryCta: { en: 'Talk to us about AI', tr: 'Yapay zekâyı konuşalım' },
+  primaryCta: { en: 'Tell us the problem', tr: 'Sorununuzu anlatın' },
   secondaryCta: { en: 'See our work', tr: 'Çalışmalarımızı görün' },
 };
 
-// The panel beside the headline: what the readiness work covers. Offers, not results.
-export const readiness = [
+// The panel beside the headline: what the work covers. Offers, not results.
+export const engagement = [
   {
-    label: { en: 'Focus', tr: 'Odak' },
-    text: {
-      en: 'Where AI will pay off in your business, ranked by value and effort.',
-      tr: 'Yapay zekânın işinizde nerede karşılık vereceği; değer ve çabaya göre sıralı.',
-    },
+    label: { en: 'Build', tr: 'Geliştirme' },
+    text: { en: 'New features and applications, from design to production.', tr: 'Yeni özellikler ve uygulamalar: tasarımdan canlıya.' },
   },
   {
-    label: { en: 'Systems', tr: 'Sistemler' },
-    text: {
-      en: 'Current, secure, connected systems and data, so AI can use what you already have.',
-      tr: 'Güncel, güvenli, birbirine bağlı sistemler ve veri; yapay zekâ elinizdekini kullanabilsin.',
-    },
+    label: { en: 'Speed', tr: 'Performans' },
+    text: { en: 'Slow screens, services and queries found and fixed.', tr: 'Yavaş ekranlar, servisler ve sorgular bulunur ve düzeltilir.' },
   },
   {
-    label: { en: 'First result', tr: 'İlk sonuç' },
-    text: {
-      en: 'One AI feature in production, small enough to learn from.',
-      tr: 'Canlıda çalışan, öğrenmeye yetecek kadar küçük bir yapay zekâ özelliği.',
-    },
+    label: { en: 'AI', tr: 'Yapay zekâ' },
+    text: { en: 'Where it pays off, tried first on one small feature.', tr: 'İşinize nerede yarayacağı, önce küçük bir özellikle denenir.' },
   },
   {
     label: { en: 'Teams', tr: 'Ekipler' },
-    text: {
-      en: 'Hands-on teaching, so your people use AI daily.',
-      tr: 'Uygulamalı eğitim; ekibiniz yapay zekâyı her gün kullansın.',
-    },
+    text: { en: 'Hands-on teaching, so the gains last.', tr: 'Uygulamalı eğitim; kazanımlar kalıcı olsun.' },
   },
 ];
 
@@ -160,10 +148,17 @@ export const stats = [
 export const services = [
   {
     featured: true,
-    title: { en: 'AI readiness and adoption', tr: 'Yapay zekâ hazırlığı ve benimsenmesi' },
+    title: { en: 'Performance and databases', tr: 'Performans ve veritabanları' },
     text: {
-      en: 'Where AI will pay off in your business, what stands in its way, and a first working result. We use AI in our own engineering every day, and we teach your team to do the same.',
-      tr: 'Yapay zekânın işinizde nerede karşılık vereceği, önünde ne durduğu ve çalışan ilk sonuç. Kendi mühendislik işimizde her gün yapay zekâ kullanırız ve ekibinize de bunu öğretiriz.',
+      en: 'Slow services and queries found and fixed, from SQL and database design to the code around it. We also teach your team to spot performance problems on their own.',
+      tr: 'Yavaş servisler ve sorgular bulunur ve düzeltilir; SQL ve veritabanı tasarımından çevresindeki koda kadar. Ekibinize performans sorunlarını kendi başlarına fark etmeyi de öğretiriz.',
+    },
+  },
+  {
+    title: { en: 'AI adoption', tr: 'Yapay zekâ benimsenmesi' },
+    text: {
+      en: 'Where AI will pay off in your business, a first working result, and hands-on teaching for your team.',
+      tr: 'Yapay zekânın işinizde nerede karşılık vereceği, çalışan ilk sonuç ve ekibiniz için uygulamalı eğitim.',
     },
   },
   {
@@ -178,13 +173,6 @@ export const services = [
     text: {
       en: 'Legacy applications moved to current frameworks and microservices, with known vulnerabilities removed at the source.',
       tr: 'Eski uygulamalar güncel çatılara ve mikroservislere taşınır; bilinen güvenlik açıkları kaynağında giderilir.',
-    },
-  },
-  {
-    title: { en: 'Performance and databases', tr: 'Performans ve veritabanları' },
-    text: {
-      en: 'Slow services and queries found and fixed, from SQL and database design to the code around it. We also teach your team to spot performance problems on their own.',
-      tr: 'Yavaş servisler ve sorgular bulunur ve düzeltilir; SQL ve veritabanı tasarımından çevresindeki koda kadar. Ekibinize performans sorunlarını kendi başlarına fark etmeyi de öğretiriz.',
     },
   },
   {
@@ -290,8 +278,8 @@ export const technologies = [
 export const about = {
   paragraphs: [
     {
-      en: 'Gebbasoft is an AI-enabled software company based in Istanbul. We cover the whole path: AI readiness, analysis, code, databases, servers, delivery pipelines and team leadership.',
-      tr: 'Gebbasoft, İstanbul merkezli, yapay zekâyı işinin parçası yapmış bir yazılım şirketidir. İşin tüm yolunu üstleniriz: yapay zekâ hazırlığı, analiz, kod, veritabanı, sunucu, dağıtım hatları ve ekip liderliği.',
+      en: 'Gebbasoft is a software company based in Istanbul. We cover the whole path: analysis, code, databases, servers, delivery pipelines, team leadership and AI adoption.',
+      tr: 'Gebbasoft, İstanbul merkezli bir yazılım şirketidir. İşin tüm yolunu üstleniriz: analiz, kod, veritabanı, sunucu, dağıtım hatları, ekip liderliği ve yapay zekâ benimsenmesi.',
     },
     {
       en: 'Founded by Murat Can Sayılgan, a computer engineer from Istanbul Technical University. Java coding is the core strength, with more than 15 years behind it, alongside strong SQL and database skills, a record of leading performance work and a daily practice of AI-assisted engineering.',

@@ -60,13 +60,16 @@ test('the founding year is shown', () => {
   }
 });
 
-test('the first screen leads with AI readiness, then results, and names no technology or tool', () => {
+test('the first screen leads with engineering, then results, and names no technology or tool', () => {
   for (const page of pages) {
     const html = read(page);
     const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('<section id="industries"'));
     const heading = hero.match(/<h1>(.*?)<\/h1>/s)?.[1] ?? '';
-    assert.match(heading, /\bAI\b|yapay zek/i, `${page}: the headline should be about AI`);
-    assert.match(hero, /class="ready[" ]/, `${page}: no AI readiness panel`);
+    const title = html.match(/<title>(.*?)<\/title>/s)[1];
+    const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
+    assert.ok(heading, `${page}: no headline`);
+    for (const text of [title, description, heading]) assert.doesNotMatch(text, /\bAI\b|[Yy]apay [Zz]ek/, `${page}: AI stays out of the title, description and headline`);
+    assert.match(hero, /class="ready[" ]/, `${page}: no panel beside the headline`);
     assert.match(hero, /class="ledger[" ]/, `${page}: no delivered results under the headline`);
     assert.doesNotMatch(hero, /CVE/, `${page}: the CVE count is not shown on the first screen (owner, 2026-12-06)`);
     assert.doesNotMatch(hero, /\b(Java|Spring|EJB|Docker|Azure|Kubernetes|Claude|ChatGPT|OpenAI|GPT|LLM)\b/, `${page}: technology or tool name on the first screen`);

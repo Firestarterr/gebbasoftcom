@@ -14,7 +14,7 @@ npm run build   # writes dist/ and lists content that is still open
 | To change                                   | Edit               |
 | ------------------------------------------- | ------------------ |
 | Projects and their results                   | `content/work.mjs` |
-| Headline (AI readiness), readiness panel, delivered-results strip, services, industries, steps, quotes, technologies, about, contact | `content/site.mjs` |
+| Headline, the panel beside it, delivered-results strip, services, industries, steps, quotes, technologies, about, contact | `content/site.mjs` |
 | Layout                                      | `src/template.mjs` |
 | Colours and spacing                         | `src/styles.css`   |
 | Logo files (each has a `-dark` twin)        | `assets/`          |

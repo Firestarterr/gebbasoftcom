@@ -1,6 +1,6 @@
 // Page layout. Text does not belong here: it lives in content/.
 
-import { site, meta, ui, hero, readiness, stats, services, industries, steps, testimonials, technologies, about, contact, card } from '../content/site.mjs';
+import { site, meta, ui, hero, engagement, stats, services, industries, steps, testimonials, technologies, about, contact, card } from '../content/site.mjs';
 import { work } from '../content/work.mjs';
 import { qrSvg } from './qr.mjs';
 
@@ -159,7 +159,7 @@ export function renderPage(lang) {
         logo: { '@type': 'ImageObject', url: `${site.url}/assets/logo.png`, width: 900, height: 766 },
         image: `${site.url}/assets/og.jpg`,
         foundingDate: String(site.founded),
-        knowsAbout: ['AI readiness', 'AI-assisted software engineering', 'SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades'],
+        knowsAbout: ['SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades', 'Application development', 'AI adoption'],
         founder: { '@id': `${site.url}/#founder` },
         address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
         contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.phone.tel, availableLanguage: ['English', 'Turkish'] },
@@ -245,15 +245,15 @@ ${list(Object.entries(ui.nav), ([id, label]) => `      <a href="#${id}">${t(labe
       <h1>${t(hero.title)}</h1>
       <p class="lead">${t(hero.lead)}</p>
       <p class="actions">
-        <a class="button" href="${mailto}?subject=${encodeURIComponent(ui.mailSubjectAi[lang])}">${t(hero.primaryCta)}</a>
+        <a class="button" href="${mailto}?subject=${encodeURIComponent(ui.mailSubject[lang])}">${t(hero.primaryCta)}</a>
         <a class="button ghost" href="#work">${t(hero.secondaryCta)}</a>
       </p>
     </div>
     <div class="ready console">
-      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h2>${t(ui.readyTitle)}</h2></div>
-      <p class="cmd" aria-hidden="true"><em>$</em> gebbasoft readiness</p>
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h2>${t(ui.engagementTitle)}</h2></div>
+      <p class="cmd" aria-hidden="true"><em>$</em> gebbasoft scope</p>
       <ul>
-${list(readiness, (r) => `        <li><b>${t(r.label)}</b><span>${t(r.text)}</span></li>`)}
+${list(engagement, (r) => `        <li><b>${t(r.label)}</b><span>${t(r.text)}</span></li>`)}
       </ul>
       <p class="cmd" aria-hidden="true"><em>$</em> <span class="caret"></span></p>
     </div>
@@ -436,9 +436,9 @@ ${about.paragraphs.map(en).join('\n\n')}
 - ${ui.worksIn.en}: ${en(about.languages)}
 ${list(stats.filter((s) => s.value.en === 'NDA'), (s) => `- ${s.value.en} ${s.label.en} (${s.client.en.toLowerCase()})`)}
 
-### ${ui.readyTitle.en}
+### ${ui.engagementTitle.en}
 
-${list(readiness, (r) => `- ${en(r.label)}: ${en(r.text)}`)}
+${list(engagement, (r) => `- ${en(r.label)}: ${en(r.text)}`)}
 
 ### ${ui.servicesTitle.en}
 
