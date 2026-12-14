@@ -3,6 +3,7 @@
 import { site, meta, ui, hero, engagement, stats, services, industries, steps, testimonials, technologies, about, contact, card, consent } from '../content/site.mjs';
 import { work } from '../content/work.mjs';
 import { qrSvg } from './qr.mjs';
+import { figureScript, markPaths, stillPaths } from './figures.mjs';
 
 export const LANGS = ['en', 'tr'];
 export const PATHS = { en: '', tr: 'tr/' };
@@ -15,6 +16,8 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 const translator = (lang) => (value) => esc(typeof value === 'string' ? value : value[lang]);
 
 const LINKEDIN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>`;
+
+const UP_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>`;
 
 const list = (items, render) => items.map(render).join('\n');
 
@@ -105,22 +108,33 @@ const caseTop = (item, t, lang) => `  <p class="client">${t(item.client)}${item.
   <h3>${t(item.headline)}</h3>`;
 const stack = (item) => `<p class="stack">${item.tags.map(esc).join(', ')}</p>`;
 
-/** The first project, told as a short case study: what changed, then where it started and what we took on. */
+/** A line drawing that shows a project's result; the page's script makes it answer the pointer. */
+function caseFigure({ kind, alt, shut, rest, parts }, t, lang) {
+  return `<figure class="fig" data-figure="${esc(kind)}" data-shut="${t(shut)}" data-rest="${t(rest)}" data-parts="${esc(JSON.stringify(parts.map((part) => part[lang])))}">
+      <div class="stage" data-stage role="img" aria-label="${t(alt)}"><svg viewBox="0 0 400 320" aria-hidden="true">${stillPaths(kind)}</svg></div>
+      <figcaption data-read>${t(rest)}</figcaption>
+    </figure>`;
+}
+
+/** The first project, told as a short case study: the headline and its drawing, what changed, then where it started and what we took on. */
 function caseStudy(item, t, lang) {
   const rest = item.outcomes.slice(4);
   const moreLabel = (rest.length === 1 ? ui.moreResult : ui.moreResults)[lang].replace('{n}', rest.length);
   return `<article class="case featured" id="${esc(item.id)}">
-${caseTop(item, t, lang)}
-  <div class="story">
+  <div class="case-lead">
     <div>
-      <h4>${t(ui.whatChanged)}</h4>
-      ${resultList(item.outcomes.slice(0, 4), t)}
-      ${rest.length ? `<details><summary>${esc(moreLabel)}</summary>\n${resultList(rest, t)}\n</details>` : ''}
+${caseTop(item, t, lang)}
     </div>
-    <div class="start">
-      ${item.start ? `<h4>${t(ui.startedWith)}</h4>\n      <p>${t(item.start)}</p>` : ''}
-      ${item.summary ? `<h4>${t(ui.ourPart)}</h4>\n      <p>${t(item.summary)}</p>` : ''}
-    </div>
+    ${item.figure ? caseFigure(item.figure, t, lang) : ''}
+  </div>
+  <div class="changed">
+    <h4>${t(ui.whatChanged)}</h4>
+    ${resultList(item.outcomes.slice(0, 4), t)}
+    ${rest.length ? `<details><summary>${esc(moreLabel)}</summary>\n${resultList(rest, t)}\n</details>` : ''}
+  </div>
+  <div class="start">
+    ${item.start ? `<div><h4>${t(ui.startedWith)}</h4>\n    <p>${t(item.start)}</p></div>` : ''}
+    ${item.summary ? `<div><h4>${t(ui.ourPart)}</h4>\n    <p>${t(item.summary)}</p></div>` : ''}
   </div>
   ${stack(item)}
 </article>`;
@@ -179,8 +193,9 @@ function head({ lang, root, title, description }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16181b">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfcfa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141517">
+<link rel="preload" href="${root}assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>${THEME_SCRIPT}</script>
 <link rel="icon" href="${root}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg">
@@ -274,7 +289,7 @@ ${list(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${
 <script type="application/ld+json">${structuredData}</script>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"><img class="on-light" src="${root}assets/logo.png" alt="" width="900" height="766" loading="lazy" decoding="async"><img class="on-dark" src="${root}assets/backdrop-dark.jpg" alt="" width="1500" height="1125" loading="lazy" decoding="async"></div>
+<div class="backdrop" aria-hidden="true"><svg viewBox="60 0 280 320">${markPaths()}</svg></div>
 <a class="skip" href="#main">${t(ui.skip)}</a>
 <header class="top">
   <div class="wrap">
@@ -302,7 +317,7 @@ ${list(Object.entries(ui.nav), ([id, label]) => `      <a href="#${id}">${t(labe
       </p>
     </div>
     <div class="ready console">
-      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h2>${t(ui.engagementTitle)}</h2></div>
+      <div class="bar"><h2>${t(ui.engagementTitle)}</h2></div>
       <p class="cmd" aria-hidden="true"><em>$</em> gebbasoft scope</p>
       <ul>
 ${list(engagement, (r) => `        <li><b>${t(r.label)}</b><span>${t(r.text)}</span></li>`)}
@@ -348,7 +363,7 @@ ${list(testimonials, (q) => `      <figure><blockquote lang="en">${esc(q.quote)}
 </section>
 
 <section id="services" class="block tinted">
-  <div class="wrap">
+  <div class="wrap split">
     <h2>${t(ui.servicesTitle)}</h2>
     <ul class="services">
 ${list(services, (s) => `      <li${s.featured ? ' class="featured-service"' : ''}><h3>${t(s.title)}</h3><p>${t(s.text)}</p></li>`)}
@@ -376,7 +391,10 @@ ${list(technologies, (group) => `      <li><h3>${t(group.name)}</h3><p>${group.i
 
 <section id="about" class="block">
   <div class="wrap about">
-    ${themedImage(root, 'logo.png', { className: 'about-logo', rest: `alt="${esc(site.name)}" width="900" height="766" loading="lazy"` })}
+    <div class="about-mark" data-figure="bee">
+      <div class="stage" data-stage role="img" aria-label="${t(about.markAlt)}"><svg viewBox="0 0 400 320" aria-hidden="true"></svg></div>
+      ${themedImage(root, 'logo.png', { className: 'about-logo', rest: `alt="${esc(site.name)}" width="900" height="766" loading="lazy"` })}
+    </div>
     <div>
       <h2>${t(ui.aboutTitle)}</h2>
 ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
@@ -394,14 +412,18 @@ ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
 
 <section id="contact" class="contact">
   <div class="wrap">
+    <div>
     <h2>${t(contact.title)}</h2>
     <p>${t(contact.text)}</p>
+    </div>
+    <div class="reach">
     <p class="actions"><a class="button" href="${mailto}">${t(ui.email)}</a></p>
     <p class="address">
       <a href="${mailto}">${esc(site.email)}</a>
       <a href="tel:${esc(site.phone.tel)}" aria-label="${t(ui.call)} ${esc(site.phone.display)}">${esc(site.phone.display)}</a>
       <a class="social" href="${esc(site.linkedin)}" rel="me noopener" aria-label="${t(ui.founderProfile)}" title="LinkedIn">${LINKEDIN_ICON}</a>
     </p>
+    </div>
   </div>
 </section>
 </main>
@@ -412,7 +434,11 @@ ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
     <span class="footer-end"><button type="button" class="consent-open" data-consent-open>${t(consent.settings)}</button> <span>${t(site.location)}</span></span>
   </div>
 </footer>
+${figureScript}
+<div class="corner">
+<a class="to-top" href="#main" aria-label="${t(ui.toTop)}" title="${t(ui.toTop)}">${UP_ICON}</a>
 ${analytics(t)}
+</div>
 </body>
 </html>
 `;
@@ -469,7 +495,7 @@ export function renderLlms() {
   const project = (item) => [
     `#### ${en(item.client)}: ${en(item.headline)}`,
     '',
-    `${en(item.industry)}${item.partner ? `, ${ui.via.en.replace('{partner}', item.partner)}` : ''}${item.ourPartner ? ` · ${ui.partnerBadge.en}` : ''}`,
+    `${en(item.industry)}${item.partner ? `, ${ui.via.en.replace('{partner}', item.partner)}` : ''}${item.ourPartner ? `, ${ui.partnerBadge.en}` : ''}`,
     ...(item.start ? ['', `${ui.startedWith.en}: ${en(item.start)}`] : []),
     ...(item.summary ? ['', `${item.start ? `${ui.ourPart.en}: ` : ''}${en(item.summary)}`] : []),
     '',

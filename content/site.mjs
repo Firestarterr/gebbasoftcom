@@ -84,6 +84,7 @@ export const ui = {
   worksIn: { en: 'We work in', tr: 'Çalışma dilleri' },
   founderProfile: { en: 'Our founder on LinkedIn', tr: 'Kurucumuzun LinkedIn profili' },
   partnerBadge: { en: 'Our partner', tr: 'İş ortağımız' },
+  toTop: { en: 'Back to top', tr: 'Başa dön' },
   themeToggle: { en: 'Switch between light and dark mode', tr: 'Açık ve koyu tema arasında geçiş yap' },
   email: { en: 'Send an email', tr: 'E-posta gönderin' },
   call: { en: 'Call', tr: 'Arayın' },
@@ -95,8 +96,8 @@ export const ui = {
 // No tool or product names here.
 export const hero = {
   title: {
-    en: 'Make your software faster, safer and easier to change.',
-    tr: 'Yazılımınızı hızlandırın, güvenli ve kolay geliştirilir hâle getirin.',
+    en: 'Make your software faster, safer and easier to change',
+    tr: 'Yazılımınızı hızlandırın, güvenli ve kolay geliştirilir hâle getirin',
   },
   lead: {
     en: 'Gebbasoft is a software company. We build business applications, modernise the ones you already run, and fix the slow queries and services behind them. We also help you put AI to work where it pays off.',
@@ -301,6 +302,7 @@ export const about = {
     },
   ],
   languages: { en: 'English and Turkish', tr: 'İngilizce ve Türkçe' },
+  markAlt: { en: 'The Gebbasoft bee drawn in lines; its wings lift towards the pointer', tr: 'Çizgilerle Gebbasoft arısı; kanatları imlece doğru kalkar' },
 };
 
 export const contact = {

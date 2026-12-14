@@ -53,6 +53,12 @@ test('every page offers light and dark mode', () => {
   assert.match(read('assets/styles.css'), /light-dark\(/);
 });
 
+test('the home pages offer a way back to the top', () => {
+  for (const [page, label] of [['index.html', 'Back to top'], ['tr/index.html', 'Başa dön']]) {
+    assert.match(read(page), new RegExp(`<a class="to-top" href="#main" aria-label="${label}"`), `${page}: back-to-top link`);
+  }
+});
+
 test('the founding year is shown', () => {
   for (const page of pages) {
     const html = read(page);

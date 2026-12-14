@@ -16,6 +16,8 @@ npm run build   # writes dist/ and lists content that is still open
 | Projects and their results                   | `content/work.mjs` |
 | Headline, the panel beside it, delivered-results strip, services, industries, steps, quotes, technologies, about, contact | `content/site.mjs` |
 | Layout                                      | `src/template.mjs` |
+| Line drawings (and the one behind the page) | `src/figures/`, `src/figures.mjs`; `kernel.js` is the vendored [Hairline](https://github.com/lucasmarkes/hairline) engine (MIT) |
+| Typeface (Schibsted Grotesk, OFL)           | `assets/fonts/`    |
 | Colours and spacing                         | `src/styles.css`   |
 | Logo files (each has a `-dark` twin)        | `assets/`          |
 | Visitor statistics (Google Analytics measurement ID and the consent bar's wording; numbers are at analytics.google.com) | `content/site.mjs` |
@@ -45,6 +47,10 @@ add a client to `industries` in `content/site.mjs` (`work` is the project id; `l
   tags: ['Java'],
 },
 ```
+
+The case study may also take a `figure`, a line drawing beside its headline: `kind` names the drawing (only `split`,
+one application into four services, exists), `alt` describes it, `shut` and `rest` are its captions closed and at rest,
+and `parts` names the four services. All but `kind` need `en` and `tr`.
 
 ## Publishing (GitHub Pages)
 

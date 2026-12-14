@@ -5,3 +5,5 @@ node_modules/
 # Private: open questions and the AI assistant's project rules. Never published.
 notes.local.mjs
 CLAUDE.md
+# Design linter records and screenshots.
+.hallmark/

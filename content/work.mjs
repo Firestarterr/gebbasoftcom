@@ -17,7 +17,7 @@ export const work = [
     id: 'borusan-cat',
     client: 'Borusan CAT',
     ourPartner: true,
-    industry: { en: 'Heavy equipment · 11 countries, 3 continents', tr: 'İş makineleri · 11 ülke, 3 kıta' },
+    industry: { en: 'Heavy equipment, 11 countries on 3 continents', tr: 'İş makineleri, 3 kıtada 11 ülke' },
     headline: {
       en: 'From a legacy EJB application to fast, Azure-ready microservices',
       tr: 'Eski bir EJB uygulamasından hızlı, Azure’a hazır mikroservislere',
@@ -56,7 +56,7 @@ export const work = [
         how: { en: 'Containerised services, and file storage moved to Azure Blob Storage with existing attachments still downloadable', tr: 'Konteynerleştirilmiş servisler; dosyalar Azure Blob Storage’a taşındı, mevcut ekler indirilmeye devam ediyor' },
       },
       {
-        result: { en: 'A mission-critical system kept highly available', tr: 'Kritik bir sistemde yüksek erişilebilirlik' },
+        result: { en: 'A critical system kept highly available', tr: 'Kritik bir sistemde yüksek erişilebilirlik' },
         how: { en: 'Health checks and alarms; ran the application and database servers on RHEL', tr: 'Sağlık kontrolleri ve alarmlar; RHEL üzerinde uygulama ve veritabanı sunucularının yönetimi' },
       },
       {
@@ -64,6 +64,22 @@ export const work = [
         how: { en: 'Built the 1C CRM integration', tr: '1C CRM entegrasyonu geliştirildi' },
       },
     ],
+    // The line drawing beside this case study (src/figures/split.js). `parts` are the four services, in its order.
+    figure: {
+      kind: 'split',
+      alt: {
+        en: 'Line drawing of one application separated into four services: mobile API, admin portal, background processing and web backend',
+        tr: 'Tek bir uygulamanın dört servise ayrılışını gösteren çizim: mobil API, yönetim portalı, arka plan işlemleri ve web arka ucu',
+      },
+      shut: { en: 'One application', tr: 'Tek uygulama' },
+      rest: { en: 'One application became four services', tr: 'Tek uygulama dört servise ayrıldı' },
+      parts: [
+        { en: 'Mobile API', tr: 'Mobil API' },
+        { en: 'Admin portal', tr: 'Yönetim portalı' },
+        { en: 'Background processing', tr: 'Arka plan işlemleri' },
+        { en: 'Web backend', tr: 'Web arka ucu' },
+      ],
+    },
     tags: ['Java 21', 'Spring Boot 3.5', 'Microservices', 'Docker', 'CI/CD', 'Azure', 'Redis', 'PostgreSQL', 'RHEL'],
   },
   {
@@ -139,7 +155,7 @@ export const work = [
   },
   {
     id: 'ryan-amwins',
-    client: 'Ryan · Amwins',
+    client: 'Ryan, Amwins',
     partner: 'Inspire Innovations',
     industry: { en: 'Stop-loss insurance', tr: 'Stop-loss sigortacılığı' },
     headline: {
@@ -153,8 +169,8 @@ export const work = [
   {
     id: 'turkcell-slcm',
     client: 'Turkcell',
-    partner: 'Enderun · Ericsson',
-    industry: { en: 'Telecom · 40M+ subscribers', tr: 'Telekom · 40 milyondan fazla abone' },
+    partner: 'Enderun, Ericsson',
+    industry: { en: 'Telecom, 40M+ subscribers', tr: 'Telekom, 40 milyondan fazla abone' },
     headline: {
       en: 'A backbone backend for a 40M+ subscriber operator',
       tr: '40 milyondan fazla aboneli operatöre bir omurga sistem',
@@ -180,7 +196,7 @@ export const work = [
     id: 'ooredoo-sscm',
     client: 'Ooredoo Qatar',
     partner: 'Ericsson',
-    industry: { en: 'Telecom · Qatar', tr: 'Telekom · Katar' },
+    industry: { en: 'Telecom, Qatar', tr: 'Telekom, Katar' },
     headline: {
       en: 'Catalog middleware integrated and set up in the customer environment',
       tr: 'Katalog ara katmanı müşteri ortamında kuruldu ve entegre edildi',
@@ -215,7 +231,7 @@ export const work = [
     id: 'stockpile',
     client: 'Stockpile',
     partner: 'Miratech',
-    industry: { en: 'Fintech · stock trading', tr: 'Finans teknolojileri · hisse alım satımı' },
+    industry: { en: 'Fintech, stock trading', tr: 'Finans teknolojileri, hisse alım satımı' },
     headline: { en: 'Contributing to the roadmap of a stock trading app', tr: 'Hisse alım satım uygulamasının yol haritasına katkı' },
     summary: {
       en: 'Ramped up quickly and worked with a sharp focus on customer experience.',
