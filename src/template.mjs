@@ -1,6 +1,6 @@
 // Page layout. Text does not belong here: it lives in content/.
 
-import { site, meta, ui, hero, engagement, stats, services, industries, steps, testimonials, technologies, about, contact, card } from '../content/site.mjs';
+import { site, meta, ui, hero, engagement, stats, services, industries, steps, testimonials, technologies, about, contact, card, consent } from '../content/site.mjs';
 import { work } from '../content/work.mjs';
 import { qrSvg } from './qr.mjs';
 
@@ -35,8 +35,57 @@ const THEME_SCRIPT = `(function () {
   });
 })();`;
 
-// Cloudflare Web Analytics, placed last in the body of every page as Cloudflare asks.
-const ANALYTICS = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: site.analyticsToken })}'></script>`;
+// Google Analytics. Nothing is requested from Google and no cookie is set until the visitor accepts.
+// Only the live site counts, so local previews stay out of the numbers.
+const ANALYTICS_SCRIPT = `(function () {
+  var id = ${JSON.stringify(site.analyticsId)}, bar = document.querySelector('[data-consent]'), answer = null;
+  function choice() { try { return localStorage.getItem('analytics') || answer; } catch (e) { return answer; } }
+  function load() {
+    if (window.gtag || !/(^|\\.)gebbasoft\\.com$/.test(location.hostname)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', id);
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(tag);
+  }
+  function forget() {
+    ['_ga', '_ga_' + id.slice(2)].forEach(function (name) {
+      document.cookie = name + '=; Max-Age=0; path=/';
+      document.cookie = name + '=; Max-Age=0; path=/; domain=.gebbasoft.com';
+    });
+  }
+  function apply() {
+    var now = choice();
+    window['ga-disable-' + id] = now !== 'yes';
+    if (now === 'yes') load();
+    if (now === 'no') forget();
+    bar.hidden = now !== null;
+  }
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('[data-consent-open]')) { bar.hidden = false; return; }
+    var button = event.target.closest('[data-consent-choice]');
+    if (!button) return;
+    answer = button.getAttribute('data-consent-choice');
+    try { localStorage.setItem('analytics', answer); } catch (e) {}
+    apply();
+  });
+  addEventListener('storage', apply);
+  addEventListener('pageshow', apply);
+  apply();
+})();`;
+
+/** The question about Google Analytics and the script that acts on the answer. Goes last in the body. */
+const analytics = (t) => `<div class="consent" data-consent role="region" aria-label="${t(consent.label)}" hidden>
+  <p>${t(consent.text)}</p>
+  <div>
+    <button type="button" data-consent-choice="yes">${t(consent.accept)}</button>
+    <button type="button" data-consent-choice="no">${t(consent.decline)}</button>
+  </div>
+</div>
+<script>${ANALYTICS_SCRIPT}</script>`;
 
 const ICONS = `<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>`;
 
@@ -360,10 +409,10 @@ ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
 <footer>
   <div class="wrap">
     <span>© ${site.founded} ${esc(site.name)}</span>
-    <span>${t(site.location)}</span>
+    <span class="footer-end"><button type="button" class="consent-open" data-consent-open>${t(consent.settings)}</button> <span>${t(site.location)}</span></span>
   </div>
 </footer>
-${ANALYTICS}
+${analytics(t)}
 </body>
 </html>
 `;
@@ -382,7 +431,7 @@ ${head({ lang: 'en', root: '/', title: `404 | ${site.name}`, description: ui.not
   ${themedImage('/', 'logo.png', { rest: `alt="${esc(site.name)}" width="300" height="255"` })}
 ${list(LANGS, (l) => `  <p lang="${l}">${esc(ui.notFound[l])} <a href="/${PATHS[l]}">${esc(ui.home[l])}</a></p>`)}
 </main>
-${ANALYTICS}
+${analytics(translator('en'))}
 </body>
 </html>
 `;
@@ -524,7 +573,7 @@ ${icon(home, GLOBE, `${t(card.website)} gebbasoft.com`)}
     <p class="card-lang"><a href="${otherHref}" lang="${other}" hreflang="${other}">${t(ui.switchTo)}</a></p>
   </article>
 </main>
-${ANALYTICS}
+${analytics(t)}
 </body>
 </html>
 `;

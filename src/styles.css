@@ -223,6 +223,19 @@ h2 + .note { margin: -12px 0 20px; }
 
 footer { border-top: 1px solid var(--line); padding: 20px 0; font-size: .86rem; color: var(--muted); }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer-end { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+/* Needs the script, like the theme switch, so it stays hidden without it. */
+.consent-open { display: none; font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:root[data-theme] .consent-open { display: inline; }
+
+/* The question about Google Analytics. Both answers look the same, so declining is as easy as accepting. */
+.consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; width: min(720px, 100% - 24px); margin-inline: auto; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px rgb(0 0 0 / .18); font-size: .9rem; line-height: 1.45; }
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 320px; margin: 0; }
+.consent div { display: flex; gap: 8px; margin-left: auto; }
+.consent button { font: inherit; font-weight: 650; color: var(--text); background: transparent; border: 2px solid var(--orange); border-radius: 999px; padding: 6px 18px; cursor: pointer; }
+.consent button:hover { background: var(--yellow); border-color: var(--yellow); color: var(--on-accent); }
+@media print { .consent { display: none; } }
 
 /* digital business card */
 .card-page { display: grid; place-items: center; min-height: 100vh; padding: 20px; background: var(--tint); }

@@ -15,8 +15,20 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/msayilgan/',
   recommendations: 'https://www.linkedin.com/in/msayilgan/details/recommendations/',
   location: { en: 'Istanbul, Türkiye', tr: 'İstanbul, Türkiye' },
-  // Cloudflare Web Analytics. Not a secret: every visitor's browser receives it.
-  analyticsToken: '1cc8fa09e99d4177afc11a1e9c36b4d1',
+  // Google Analytics 4 measurement ID. Not a secret: every visitor's browser receives it.
+  analyticsId: 'G-TDMRQF7ED7',
+};
+
+// Asked before Google Analytics loads.
+export const consent = {
+  label: { en: 'Cookies', tr: 'Çerezler' },
+  text: {
+    en: 'May we count your visit with Google Analytics? It uses cookies and sends visit data to Google. It loads only if you accept.',
+    tr: 'Ziyaretinizi Google Analytics ile sayabilir miyiz? Çerez kullanır ve ziyaret verilerini Google’a gönderir. Yalnızca kabul ederseniz yüklenir.',
+  },
+  accept: { en: 'Accept', tr: 'Kabul et' },
+  decline: { en: 'Decline', tr: 'Reddet' },
+  settings: { en: 'Cookie settings', tr: 'Çerez ayarları' },
 };
 
 export const meta = {

@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { work } from '../content/work.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -173,12 +174,68 @@ test('the digital business card and its vCard exist in both languages', () => {
   }
 });
 
-test('every page counts visits with Cloudflare Web Analytics, once', () => {
-  for (const page of [...pages, 'card/index.html', 'tr/card/index.html', '404.html']) {
-    const scripts = read(page).match(/<script[^>]*cloudflareinsights\.com\/beacon\.min\.js[^>]*>/g) ?? [];
-    assert.equal(scripts.length, 1, `${page}: one analytics script`);
-    assert.match(scripts[0], /data-cf-beacon='\{"token":"[0-9a-f]{32}"\}'/, `${page}: analytics token`);
+const everyPage = [...pages, 'card/index.html', 'tr/card/index.html', '404.html'];
+const analyticsScript = (page) => [...read(page).matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => code).filter((code) => code.includes('googletagmanager'));
+
+test('every page asks before Google Analytics, and loads nothing from it by itself', () => {
+  for (const page of everyPage) {
+    const html = read(page);
+    assert.doesNotMatch(html, /cloudflareinsights/, `${page}: Cloudflare analytics was replaced`);
+    assert.doesNotMatch(html, /<script[^>]*\ssrc=/, `${page}: no outside script before consent`);
+    assert.equal((html.match(/<div class="consent" data-consent [^>]*hidden>/g) ?? []).length, 1, `${page}: one consent bar`);
+    for (const answer of ['yes', 'no']) assert.ok(html.includes(`data-consent-choice="${answer}"`), `${page}: "${answer}" button`);
+    assert.equal(analyticsScript(page).length, 1, `${page}: one analytics script`);
+    assert.match(analyticsScript(page)[0], /var id = "G-[A-Z0-9]+"/, `${page}: measurement ID`);
   }
+  for (const page of pages) assert.match(read(page), /<footer>[\s\S]*data-consent-open[\s\S]*<\/footer>/, `${page}: the answer can be changed`);
+});
+
+/** Runs the built script against a stand-in page and reports what it did. */
+function visit({ hostname = 'gebbasoft.com', stored = null } = {}) {
+  const store = new Map(stored ? [['analytics', stored]] : []);
+  const loaded = [], listeners = {}, bar = { hidden: true }, cookies = [];
+  const page = {
+    location: { hostname },
+    localStorage: { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) },
+    addEventListener: () => {},
+    document: {
+      querySelector: () => bar,
+      createElement: () => ({}),
+      head: { appendChild: (tag) => loaded.push(tag.src) },
+      addEventListener: (type, listener) => { listeners[type] = listener; },
+      set cookie(value) { cookies.push(value); },
+    },
+  };
+  page.window = page;
+  runInNewContext(analyticsScript('index.html')[0], page);
+  const click = (selector, answer) => listeners.click({ target: { closest: (wanted) => (wanted === selector ? { getAttribute: () => answer } : null) } });
+  return { page, bar, loaded, cookies, store, answer: (value) => click('[data-consent-choice]', value), reopen: () => click('[data-consent-open]') };
+}
+
+test('Google Analytics loads only after a yes, only on the live site, and can be turned off again', () => {
+  const tag = /^https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-/;
+  const first = visit();
+  assert.equal(first.bar.hidden, false, 'a new visitor is asked');
+  assert.equal(first.loaded.length, 0, 'nothing loads before an answer');
+  first.answer('yes');
+  assert.equal(first.bar.hidden, true);
+  assert.equal(first.loaded.length, 1);
+  assert.match(first.loaded[0], tag);
+  assert.equal(first.store.get('analytics'), 'yes');
+
+  first.reopen();
+  assert.equal(first.bar.hidden, false, 'the question can be reopened');
+  first.answer('no');
+  assert.equal(first.page[`ga-disable-${first.loaded[0].split('=')[1]}`], true, 'counting stops');
+  assert.ok(first.cookies.some((cookie) => cookie.startsWith('_ga=; Max-Age=0')), 'the cookie is removed');
+
+  const declined = visit();
+  declined.answer('no');
+  assert.equal(declined.loaded.length, 0);
+  assert.equal(visit({ stored: 'no' }).bar.hidden, true, 'not asked twice');
+  assert.equal(visit({ stored: 'yes' }).loaded.length, 1, 'a returning visitor who said yes is counted');
+  assert.equal(visit({ stored: 'yes', hostname: 'www.gebbasoft.com' }).loaded.length, 1);
+  for (const hostname of ['localhost', '192.168.1.5', 'notgebbasoft.com']) assert.equal(visit({ stored: 'yes', hostname }).loaded.length, 0, `${hostname} is not counted`);
 });
 
 test('the card shows a QR code, and the printable QR file is a standalone SVG', () => {
