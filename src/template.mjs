@@ -38,6 +38,22 @@ const THEME_SCRIPT = `(function () {
   });
 })();`;
 
+// A browser whose first language is Turkish gets the Turkish page. Only the English pages move anyone
+// (`turkish` is where to), and only on arrival: a visitor who chose English is left there, and so is
+// anyone moving around inside the site. The switch links record the choice.
+const languageScript = (turkish) => `(function () {
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-lang-choice]');
+    if (!link) return;
+    try { localStorage.setItem('lang', link.getAttribute('data-lang-choice')); } catch (e) {}
+  });${turkish ? `
+  var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  if (!/^tr\\b/i.test(first)) return;
+  try { if (localStorage.getItem('lang') === 'en') return; } catch (e) {}
+  if (document.referrer.indexOf(location.origin + '/') === 0) return;
+  location.replace(${JSON.stringify(turkish)} + location.search + location.hash);` : ''}
+})();`;
+
 // Google Analytics. Nothing is requested from Google and no cookie is set until the visitor accepts.
 // Only the live site counts, so local previews stay out of the numbers.
 const ANALYTICS_SCRIPT = `(function () {
@@ -188,7 +204,7 @@ function industryList(t, root) {
   return list(industries, (group) => `      <li><h3>${t(group.name)}</h3><div class="clients">${group.clients.map(tile).join('')}</div></li>`);
 }
 
-function head({ lang, root, title, description }) {
+function head({ lang, root, title, description, turkish }) {
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
@@ -196,6 +212,7 @@ function head({ lang, root, title, description }) {
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfcfa">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141517">
 <link rel="preload" href="${root}assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>${languageScript(turkish)}</script>
 <script>${THEME_SCRIPT}</script>
 <link rel="icon" href="${root}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg">
@@ -264,7 +281,7 @@ export function renderPage(lang) {
   return `<!doctype html>
 <html lang="${lang}">
 <head>
-${head({ lang, root, title: meta.title[lang], description: meta.description[lang] })}
+${head({ lang, root, title: meta.title[lang], description: meta.description[lang], turkish: lang === 'en' ? 'tr/' : '' })}
 <link rel="canonical" href="${pageUrl}">
 ${list(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${PATHS[l]}">`)}
 <link rel="alternate" hreflang="x-default" href="${site.url}/">
@@ -298,7 +315,7 @@ ${list(LANGS, (l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${
 ${list(Object.entries(ui.nav), ([id, label]) => `      <a href="#${id}">${t(label)}</a>`)}
     </nav>
     <div class="tools">
-      <a class="lang" href="${otherHref}" lang="${other}" hreflang="${other}">${t(ui.switchTo)}</a>
+      <a class="lang" href="${otherHref}" lang="${other}" hreflang="${other}" data-lang-choice="${other}">${t(ui.switchTo)}</a>
       <button class="theme" type="button" data-theme-toggle aria-label="${t(ui.themeToggle)}" title="${t(ui.themeToggle)}">${ICONS}</button>
     </div>
     <a class="button cta" href="${mailto}">${t(ui.talk)}</a>
@@ -455,7 +472,7 @@ ${head({ lang: 'en', root: '/', title: `404 | ${site.name}`, description: ui.not
 <body class="not-found">
 <main>
   ${themedImage('/', 'logo.png', { rest: `alt="${esc(site.name)}" width="300" height="255"` })}
-${list(LANGS, (l) => `  <p lang="${l}">${esc(ui.notFound[l])} <a href="/${PATHS[l]}">${esc(ui.home[l])}</a></p>`)}
+${list(LANGS, (l) => `  <p lang="${l}">${esc(ui.notFound[l])} <a href="/${PATHS[l]}" data-lang-choice="${l}">${esc(ui.home[l])}</a></p>`)}
 </main>
 ${analytics(translator('en'))}
 </body>
@@ -577,7 +594,7 @@ export function renderCard(lang) {
   return `<!doctype html>
 <html lang="${lang}">
 <head>
-${head({ lang, root, title: `${site.founder} | ${site.name}`, description: card.description[lang] })}
+${head({ lang, root, title: `${site.founder} | ${site.name}`, description: card.description[lang], turkish: lang === 'en' ? otherHref : '' })}
 <link rel="canonical" href="${site.url}/${cardPath(lang)}">
 <meta name="robots" content="noindex">
 </head>
@@ -596,7 +613,7 @@ ${icon(esc(site.linkedin), LINKEDIN_ICON, t(card.linkedin), ' rel="me noopener"'
 ${icon(home, GLOBE, `${t(card.website)} gebbasoft.com`)}
     </div>
     <figure class="qr-box">${renderQr(lang)}<figcaption>${t(card.scan)}</figcaption></figure>
-    <p class="card-lang"><a href="${otherHref}" lang="${other}" hreflang="${other}">${t(ui.switchTo)}</a></p>
+    <p class="card-lang"><a href="${otherHref}" lang="${other}" hreflang="${other}" data-lang-choice="${other}">${t(ui.switchTo)}</a></p>
   </article>
 </main>
 ${analytics(t)}

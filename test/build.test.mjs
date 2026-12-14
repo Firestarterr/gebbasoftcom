@@ -248,3 +248,68 @@ test('the card shows a QR code, and the printable QR file is a standalone SVG', 
   for (const page of ['card/index.html', 'tr/card/index.html']) assert.match(read(page), /<svg class="qr"[^>]*role="img"/, `${page}: QR code`);
   assert.match(read('murat-can-sayilgan-qr.svg'), /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, 'printable QR file');
 });
+
+/** Runs a page's language script against a stand-in browser; reports where it sent the visitor. */
+function arrive(page, { languages = ['en-US'], saved = null, referrer = '', hash = '' } = {}) {
+  const script = [...read(page).matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => code).find((code) => code.includes('data-lang-choice'));
+  const store = new Map(saved ? [['lang', saved]] : []);
+  const result = { sentTo: null, store };
+  let click;
+  runInNewContext(script, {
+    navigator: { languages, language: languages[0] },
+    localStorage: { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) },
+    location: { origin: 'https://gebbasoft.com', search: '', hash, replace: (to) => { result.sentTo = to; } },
+    document: { referrer, addEventListener: (type, listener) => { click = listener; } },
+  });
+  result.choose = (value) => click({ target: { closest: () => ({ getAttribute: () => value }) } });
+  return result;
+}
+
+test('a browser set to Turkish gets the Turkish page; every other language gets English', () => {
+  assert.match(read('index.html'), /<html lang="en">/);
+  assert.match(read('tr/index.html'), /<html lang="tr">/);
+  const turkish = ['tr-TR', 'en-US'];
+  assert.equal(arrive('index.html', { languages: turkish }).sentTo, 'tr/');
+  assert.equal(arrive('index.html', { languages: ['tr'] }).sentTo, 'tr/');
+  assert.equal(arrive('index.html', { languages: turkish, hash: '#work' }).sentTo, 'tr/#work', 'the section asked for is kept');
+  assert.equal(arrive('index.html', { languages: turkish, referrer: 'https://www.google.com/' }).sentTo, 'tr/');
+  assert.equal(arrive('card/index.html', { languages: turkish }).sentTo, '../tr/card/');
+  for (const languages of [['en-US'], ['de-DE'], ['ar-SA'], ['en-US', 'tr-TR']]) {
+    assert.equal(arrive('index.html', { languages }).sentTo, null, `${languages}: English`);
+  }
+  for (const page of ['tr/index.html', 'tr/card/index.html', '404.html']) assert.equal(arrive(page, { languages: turkish }).sentTo, null, `${page}: moves nobody`);
+});
+
+test('choosing English is respected, and nothing moves a visitor who is already inside the site', () => {
+  const turkish = ['tr-TR'];
+  const visit = arrive('tr/index.html', { languages: turkish });
+  visit.choose('en');
+  assert.equal(visit.store.get('lang'), 'en', 'the choice is remembered');
+  assert.equal(arrive('index.html', { languages: turkish, saved: 'en' }).sentTo, null);
+  assert.equal(arrive('index.html', { languages: turkish, saved: 'tr' }).sentTo, 'tr/', 'choosing Turkish again restores it');
+  // Without storage, coming from the Turkish page still counts as a choice.
+  assert.equal(arrive('index.html', { languages: turkish, referrer: 'https://gebbasoft.com/tr/' }).sentTo, null);
+  for (const page of everyPage) assert.match(read(page), /<a [^>]*data-lang-choice="(en|tr)"/, `${page}: the switch records the choice`);
+});
+
+test('a page is dark only when the system asks for it, unless the visitor chose otherwise', () => {
+  for (const page of everyPage) {
+    const script = [...read(page).matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => code).find((code) => code.includes('prefers-color-scheme'));
+    const themeOnLoad = (systemDark, saved = null) => {
+      const root = { dataset: {} };
+      runInNewContext(script, {
+        document: { documentElement: root, addEventListener: () => {} },
+        matchMedia: (query) => ({ matches: query === '(prefers-color-scheme: dark)' && systemDark, addEventListener: () => {} }),
+        localStorage: { getItem: () => saved, setItem: () => {} },
+        addEventListener: () => {},
+      });
+      return root.dataset.theme;
+    };
+    assert.equal(themeOnLoad(false), 'light', `${page}: light system`);
+    assert.equal(themeOnLoad(true), 'dark', `${page}: dark system`);
+    assert.equal(themeOnLoad(true, 'light'), 'light', `${page}: the visitor chose light`);
+    assert.equal(themeOnLoad(false, 'dark'), 'dark', `${page}: the visitor chose dark`);
+  }
+  // Without scripting the stylesheet follows the system.
+  assert.match(read('assets/styles.css'), /color-scheme: light dark;/);
+});
