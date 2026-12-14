@@ -15,6 +15,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/msayilgan/',
   recommendations: 'https://www.linkedin.com/in/msayilgan/details/recommendations/',
   location: { en: 'Istanbul, Türkiye', tr: 'İstanbul, Türkiye' },
+  // Cloudflare Web Analytics. Not a secret: every visitor's browser receives it.
+  analyticsToken: '1cc8fa09e99d4177afc11a1e9c36b4d1',
 };
 
 export const meta = {

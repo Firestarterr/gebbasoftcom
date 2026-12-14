@@ -173,6 +173,14 @@ test('the digital business card and its vCard exist in both languages', () => {
   }
 });
 
+test('every page counts visits with Cloudflare Web Analytics, once', () => {
+  for (const page of [...pages, 'card/index.html', 'tr/card/index.html', '404.html']) {
+    const scripts = read(page).match(/<script[^>]*cloudflareinsights\.com\/beacon\.min\.js[^>]*>/g) ?? [];
+    assert.equal(scripts.length, 1, `${page}: one analytics script`);
+    assert.match(scripts[0], /data-cf-beacon='\{"token":"[0-9a-f]{32}"\}'/, `${page}: analytics token`);
+  }
+});
+
 test('the card shows a QR code, and the printable QR file is a standalone SVG', () => {
   for (const page of ['card/index.html', 'tr/card/index.html']) assert.match(read(page), /<svg class="qr"[^>]*role="img"/, `${page}: QR code`);
   assert.match(read('murat-can-sayilgan-qr.svg'), /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, 'printable QR file');

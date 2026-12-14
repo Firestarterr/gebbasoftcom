@@ -18,6 +18,7 @@ npm run build   # writes dist/ and lists content that is still open
 | Layout                                      | `src/template.mjs` |
 | Colours and spacing                         | `src/styles.css`   |
 | Logo files (each has a `-dark` twin)        | `assets/`          |
+| Visitor statistics (Cloudflare Web Analytics token; numbers are in the Cloudflare dashboard) | `content/site.mjs` |
 
 Every text has an `en` and a `tr`. The build stops if one is missing.
 The build also writes `/llms.txt`, a plain-text English copy of the page for AI tools, from the same content.

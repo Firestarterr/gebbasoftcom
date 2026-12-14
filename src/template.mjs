@@ -35,6 +35,9 @@ const THEME_SCRIPT = `(function () {
   });
 })();`;
 
+// Cloudflare Web Analytics, placed last in the body of every page as Cloudflare asks.
+const ANALYTICS = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: site.analyticsToken })}'></script>`;
+
 const ICONS = `<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>`;
 
 /** The logo has a second version for dark backgrounds; CSS shows the one that matches the theme. */
@@ -360,6 +363,7 @@ ${list(about.paragraphs, (p) => `      <p>${t(p)}</p>`)}
     <span>${t(site.location)}</span>
   </div>
 </footer>
+${ANALYTICS}
 </body>
 </html>
 `;
@@ -378,6 +382,7 @@ ${head({ lang: 'en', root: '/', title: `404 | ${site.name}`, description: ui.not
   ${themedImage('/', 'logo.png', { rest: `alt="${esc(site.name)}" width="300" height="255"` })}
 ${list(LANGS, (l) => `  <p lang="${l}">${esc(ui.notFound[l])} <a href="/${PATHS[l]}">${esc(ui.home[l])}</a></p>`)}
 </main>
+${ANALYTICS}
 </body>
 </html>
 `;
@@ -519,6 +524,7 @@ ${icon(home, GLOBE, `${t(card.website)} gebbasoft.com`)}
     <p class="card-lang"><a href="${otherHref}" lang="${other}" hreflang="${other}">${t(ui.switchTo)}</a></p>
   </article>
 </main>
+${ANALYTICS}
 </body>
 </html>
 `;
