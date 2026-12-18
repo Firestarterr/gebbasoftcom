@@ -96,8 +96,8 @@ export const ui = {
 // No tool or product names on the first screen (a test checks this).
 export const hero = {
   title: {
-    en: 'From ticket to tested pull request, with AI and a person in charge',
-    tr: 'İş kaydından test edilmiş pull request’e: yapay zekâ ile, kontrol bir insanda',
+    en: 'AI transformation for your product - From ticket to PR',
+    tr: 'Ürününüz için yapay zekâ dönüşümü - İş kaydından PR’a',
   },
   lead: {
     en: 'Gebbasoft is a software company. We get your team and codebase ready to work with AI: written guidance for the assistant, a guided route from ticket to tested pull request, and checks at commit and push. We also build and modernise business applications and fix the slow queries and services behind them.',
