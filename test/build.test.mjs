@@ -67,7 +67,7 @@ test('the founding year is shown', () => {
   }
 });
 
-test('the first screen leads with engineering, then results, and names no technology or tool', () => {
+test('the first screen leads with AI readiness, then results, and names no technology or tool', () => {
   for (const page of pages) {
     const html = read(page);
     const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('<section id="industries"'));
@@ -75,7 +75,8 @@ test('the first screen leads with engineering, then results, and names no techno
     const title = html.match(/<title>(.*?)<\/title>/s)[1];
     const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
     assert.ok(heading, `${page}: no headline`);
-    for (const text of [title, description, heading]) assert.doesNotMatch(text, /\bAI\b|[Yy]apay [Zz]ek/, `${page}: AI stays out of the title, description and headline`);
+    // AI readiness is the primary offer (owner, 2026-12-18, replacing the 2026-12-08 rule that kept AI out of these three).
+    for (const text of [title, description, heading]) assert.match(text, page === 'index.html' ? /\bAI\b/ : /[Yy]apay [Zz]ek/, `${page}: AI readiness leads the title, description and headline`);
     assert.match(hero, /class="ready[" ]/, `${page}: no panel beside the headline`);
     assert.match(hero, /class="ledger[" ]/, `${page}: no delivered results under the headline`);
     assert.doesNotMatch(hero, /CVE/, `${page}: the CVE count is not shown on the first screen (owner, 2026-12-06)`);

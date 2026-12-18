@@ -243,7 +243,7 @@ export function renderPage(lang) {
         logo: { '@type': 'ImageObject', url: `${site.url}/assets/logo.png`, width: 900, height: 766 },
         image: `${site.url}/assets/og.jpg`,
         foundingDate: String(site.founded),
-        knowsAbout: ['SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades', 'Application development', 'AI adoption'],
+        knowsAbout: ['SQL and database performance', 'Performance engineering', 'Software modernisation', 'Application security upgrades', 'Application development', 'AI readiness', 'AI-assisted software engineering'],
         founder: { '@id': `${site.url}/#founder` },
         address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
         contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.phone.tel, availableLanguage: ['English', 'Turkish'] },

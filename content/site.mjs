@@ -34,12 +34,12 @@ export const consent = {
 export const meta = {
   // Search results show these: say what the company does, in the words people search for.
   title: {
-    en: 'Gebbasoft | Software engineering and consultancy in Istanbul',
-    tr: 'Gebbasoft | İstanbul’da yazılım mühendisliği ve danışmanlık',
+    en: 'Gebbasoft | AI readiness and software engineering',
+    tr: 'Gebbasoft | Yapay zekâ hazırlığı ve yazılım mühendisliği',
   },
   description: {
-    en: 'Gebbasoft, founded by Murat Can Sayılgan, is a software company in Istanbul: application development, modernisation, database performance and cloud delivery.',
-    tr: 'Murat Can Sayılgan tarafından kurulan Gebbasoft, İstanbul merkezli bir yazılım şirketidir: uygulama geliştirme, modernizasyon, veritabanı performansı ve bulut teslimatı.',
+    en: 'Gebbasoft, founded by Murat Can Sayılgan, gets engineering teams ready for AI-assisted delivery and builds, modernises and speeds up business software in Istanbul.',
+    tr: 'Murat Can Sayılgan tarafından kurulan Gebbasoft, mühendislik ekiplerini yapay zekâ destekli teslimata hazırlar; İstanbul’dan iş yazılımı geliştirir, modernleştirir ve hızlandırır.',
   },
   imageAlt: {
     en: 'The Gebbasoft logo, a stylised insect under the company name, on a glass office wall',
@@ -92,16 +92,16 @@ export const ui = {
   home: { en: 'Back to the home page', tr: 'Ana sayfaya dön' },
 };
 
-// The title, description and headline are about software engineering; AI is mentioned as a supporting point.
-// No tool or product names here.
+// AI readiness is the primary offer (owner, 2026-12-18): the title, description and headline say so on purpose.
+// No tool or product names on the first screen (a test checks this).
 export const hero = {
   title: {
-    en: 'Make your software faster, safer and easier to change',
-    tr: 'Yazılımınızı hızlandırın, güvenli ve kolay geliştirilir hâle getirin',
+    en: 'From ticket to tested pull request, with AI and a person in charge',
+    tr: 'İş kaydından test edilmiş pull request’e: yapay zekâ ile, kontrol bir insanda',
   },
   lead: {
-    en: 'Gebbasoft is a software company. We build business applications, modernise the ones you already run, and fix the slow queries and services behind them. We also help you put AI to work where it pays off.',
-    tr: 'Gebbasoft bir yazılım şirketidir. İş uygulamaları geliştirir, elinizdekileri modernleştirir ve arkalarındaki yavaş sorgu ve servisleri düzeltiriz. Yapay zekâyı işinize yarayacağı yerde kullanmanıza da yardım ederiz.',
+    en: 'Gebbasoft is a software company. We get your team and codebase ready to work with AI: written guidance for the assistant, a guided route from ticket to tested pull request, and checks at commit and push. We also build and modernise business applications and fix the slow queries and services behind them.',
+    tr: 'Gebbasoft bir yazılım şirketidir. Ekibinizi ve kod tabanınızı yapay zekâyla çalışmaya hazırlarız: yapay zekâ asistanı için yazılı yönergeler, iş kaydından test edilmiş pull request’e yönlendirmeli bir yol ve commit ile push aşamasında kontroller. Ayrıca iş uygulamaları geliştirir, modernleştirir ve arkalarındaki yavaş sorgu ve servisleri düzeltiriz.',
   },
   primaryCta: { en: 'Tell us the problem', tr: 'Sorununuzu anlatın' },
   secondaryCta: { en: 'See our work', tr: 'Çalışmalarımızı görün' },
@@ -110,16 +110,19 @@ export const hero = {
 // The panel beside the headline: what the work covers. Offers, not results.
 export const engagement = [
   {
+    label: { en: 'AI readiness', tr: 'Yapay zekâ hazırlığı' },
+    text: {
+      en: 'Your code, tickets and checks set up so AI-assisted work is guided and reviewed.',
+      tr: 'Kodunuz, iş kayıtlarınız ve kontrolleriniz; yapay zekâ destekli iş yönlendirilmiş ve gözden geçirilmiş olsun diye hazırlanır.',
+    },
+  },
+  {
     label: { en: 'Build', tr: 'Geliştirme' },
     text: { en: 'New features and applications, from design to production.', tr: 'Yeni özellikler ve uygulamalar: tasarımdan canlıya.' },
   },
   {
     label: { en: 'Speed', tr: 'Performans' },
     text: { en: 'Slow screens, services and queries found and fixed.', tr: 'Yavaş ekranlar, servisler ve sorgular bulunur ve düzeltilir.' },
-  },
-  {
-    label: { en: 'AI', tr: 'Yapay zekâ' },
-    text: { en: 'Where it pays off, tried first on one small feature.', tr: 'İşinize nerede yarayacağı, önce küçük bir özellikle denenir.' },
   },
   {
     label: { en: 'Teams', tr: 'Ekipler' },
@@ -293,8 +296,8 @@ export const technologies = [
 export const about = {
   paragraphs: [
     {
-      en: 'Gebbasoft is a software company based in Istanbul. We cover the whole path: analysis, code, databases, servers, delivery pipelines, team leadership and AI adoption.',
-      tr: 'Gebbasoft, İstanbul merkezli bir yazılım şirketidir. İşin tüm yolunu üstleniriz: analiz, kod, veritabanı, sunucu, dağıtım hatları, ekip liderliği ve yapay zekâ benimsenmesi.',
+      en: 'Gebbasoft is a software company based in Istanbul. We cover the whole path: analysis, code, databases, servers, delivery pipelines, team leadership and AI readiness.',
+      tr: 'Gebbasoft, İstanbul merkezli bir yazılım şirketidir. İşin tüm yolunu üstleniriz: analiz, kod, veritabanı, sunucu, dağıtım hatları, ekip liderliği ve yapay zekâ hazırlığı.',
     },
     {
       en: 'Founded by Murat Can Sayılgan, a computer engineer from Istanbul Technical University. Java coding is the core strength, with more than 15 years behind it, alongside strong SQL and database skills, a record of leading performance work and a daily practice of AI-assisted engineering.',
@@ -308,8 +311,8 @@ export const about = {
 export const contact = {
   title: { en: 'Which result do you need?', tr: 'Hangi sonuca ihtiyacınız var?' },
   text: {
-    en: 'Need a plan for AI, or a new product? Maybe your screens and reports take too long, an old system is holding you back, or your security report keeps growing. Tell us the problem and we will start there.',
-    tr: 'Yapay zekâ için bir plana ya da yeni bir ürüne mi ihtiyacınız var? Belki ekranlarınız ve raporlarınız çok yavaş açılıyor, eski sisteminiz sizi geride tutuyor ya da güvenlik raporunuzdaki açıklar birikiyor. Sorunu anlatın, oradan başlayalım.',
+    en: 'Want your team ready to work with AI, or need a new product? Maybe your screens and reports take too long, an old system is holding you back, or your security report keeps growing. Tell us the problem and we will start there.',
+    tr: 'Ekibinizi yapay zekâyla çalışmaya hazırlamak mı, yoksa yeni bir ürüne mi ihtiyacınız var? Belki ekranlarınız ve raporlarınız çok yavaş açılıyor, eski sisteminiz sizi geride tutuyor ya da güvenlik raporunuzdaki açıklar birikiyor. Sorunu anlatın, oradan başlayalım.',
   },
 };
 
