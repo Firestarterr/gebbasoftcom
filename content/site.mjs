@@ -166,17 +166,17 @@ export const stats = [
 export const services = [
   {
     featured: true,
+    title: { en: 'AI readiness', tr: 'Yapay zekâ hazırlığı' },
+    text: {
+      en: 'We prepare your code and way of working for AI-assisted engineering: written guidance for the assistant per module, a guided route from ticket to tested pull request, and checks at commit and push. A person reviews every change, and we teach your team to work this way.',
+      tr: 'Kodunuzu ve çalışma biçiminizi yapay zekâ destekli mühendisliğe hazırlarız: modül başına yazılı yönergeler, iş kaydından test edilmiş pull request’e yönlendirmeli bir yol ve commit ile push aşamasında kontroller. Her değişikliği bir kişi inceler; ekibinize de bu şekilde çalışmayı öğretiriz.',
+    },
+  },
+  {
     title: { en: 'Performance and databases', tr: 'Performans ve veritabanları' },
     text: {
       en: 'Slow services and queries found and fixed, from SQL and database design to the code around it. We also teach your team to spot performance problems on their own.',
       tr: 'Yavaş servisler ve sorgular bulunur ve düzeltilir; SQL ve veritabanı tasarımından çevresindeki koda kadar. Ekibinize performans sorunlarını kendi başlarına fark etmeyi de öğretiriz.',
-    },
-  },
-  {
-    title: { en: 'AI adoption', tr: 'Yapay zekâ benimsenmesi' },
-    text: {
-      en: 'Where AI will pay off in your business, a first working result, and hands-on teaching for your team.',
-      tr: 'Yapay zekânın işinizde nerede karşılık vereceği, çalışan ilk sonuç ve ekibiniz için uygulamalı eğitim.',
     },
   },
   {

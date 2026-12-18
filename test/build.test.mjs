@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
+import { services } from '../content/site.mjs';
 import { work } from '../content/work.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -89,6 +90,20 @@ test('an unconfirmed vulnerability count is never shown, and the removed AI sect
     const html = read(page);
     assert.doesNotMatch(html, /200\+|200’den|CVEs eliminated/, `${page}: the 200+ CVE figure could not be confirmed (owner, 2026-12-06)`);
     assert.doesNotMatch(html, /<section id="ai"/, `${page}: the owner removed this section (2026-12-07)`);
+  }
+});
+
+test('AI readiness is the first and the only featured service (owner, 2026-12-18)', () => {
+  assert.equal(services[0].title.en, 'AI readiness');
+  assert.equal(services[0].featured, true);
+  assert.deepEqual(services.filter((s) => s.featured).map((s) => s.title.en), ['AI readiness'], 'only one featured service');
+  assert.ok(!services.some((s) => s.title.en === 'AI adoption'), 'AI adoption is folded into AI readiness');
+  for (const [page, name] of [['index.html', 'AI readiness'], ['tr/index.html', 'Yapay zekâ hazırlığı']]) {
+    const html = read(page);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    const company = graph.find((node) => node['@type'] === 'ProfessionalService');
+    assert.equal(company.hasOfferCatalog.itemListElement[0].itemOffered.name, name, `${page}: first offer in structured data`);
+    assert.match(html, new RegExp(`<li class="featured-service"><h3>${name}</h3>`), `${page}: featured service on the page`);
   }
 });
 
