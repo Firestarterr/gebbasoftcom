@@ -21,8 +21,8 @@ export const work = [
     ourPartner: true,
     industry: { en: 'Heavy equipment, 11 countries on 3 continents', tr: 'İş makineleri, 3 kıtada 11 ülke' },
     headline: {
-      en: 'From a thin ticket to tested pull requests in one guided run',
-      tr: 'İnce bir iş kaydından, tek yönlendirmeli çalıştırmada test edilmiş pull request’lere',
+      en: 'From a ticket to tested pull requests in one guided run',
+      tr: 'İş kaydından, tek yönlendirmeli çalıştırmada test edilmiş pull request’lere',
     },
     start: {
       en: 'Each change went from a ticket through branching, building, testing and review by hand, in a large multi-module backend worked on by several developers.',
@@ -43,12 +43,12 @@ export const work = [
       {
         result: { en: 'An idea or a thin ticket becomes one a developer can build', tr: 'Bir fikir ya da ince bir iş kaydı, geliştiricinin hemen yapabileceği bir kayda dönüşüyor' },
         how: {
-          en: 'A command checks each claim against the code, a test database and related tickets, asks the person only what no source can answer, then writes the ticket itself',
-          tr: 'Bir komut her iddiayı kod, test veritabanı ve ilgili kayıtlarla doğrular, kişiye yalnızca hiçbir kaynağın yanıtlayamadığını sorar, ardından kaydı kendisi yazar',
+          en: 'A command checks each claim against the code, a test database and related tickets, asks the person only what no source can answer, then, once the person agrees, writes the ticket itself',
+          tr: 'Bir komut her iddiayı kod, test veritabanı ve ilgili kayıtlarla doğrular, kişiye yalnızca hiçbir kaynağın yanıtlayamadığını sorar, kişi onayladıktan sonra kaydı kendisi yazar',
         },
       },
       {
-        result: { en: 'Every pull request says what still needs testing, and the testing comes with proof', tr: 'Her pull request neyin hâlâ test edilmesi gerektiğini söylüyor; test kanıtıyla birlikte yapılıyor' },
+        result: { en: 'Each pull request the commands open says what still needs testing, and the testing comes with proof', tr: 'Komutların açtığı her pull request neyin hâlâ test edilmesi gerektiğini söylüyor; test kanıtıyla birlikte yapılıyor' },
         how: {
           en: 'Each pull request lists what still has to be tested, and a test command runs the change and posts screenshots and results on the pull requests and the ticket',
           tr: 'Her pull request hâlâ test edilmesi gerekenleri listeler; bir test komutu değişikliği çalıştırır ve ekran görüntülerini ve sonuçları pull request’lere ve iş kaydına yazar',
@@ -57,22 +57,22 @@ export const work = [
       {
         result: { en: 'People stay in control', tr: 'İnsan kontrolü elde kalıyor' },
         how: {
-          en: 'The commands never merge; the client’s own team reviews and merges. Passwords and tokens found in tickets are never copied into files, commits or pull requests',
-          tr: 'Komutlar hiçbir şeyi birleştirmez; müşterinin kendi ekibi inceler ve birleştirir. İş kayıtlarında rastlanan parolalar ve anahtarlar dosyalara, commit’lere ya da pull request’lere kopyalanmaz',
+          en: 'The commands are told never to merge, and never to copy passwords or tokens found in tickets into files, commits or pull requests; the client’s own team reviews and merges',
+          tr: 'Komutlara hiçbir şeyi birleştirmemeleri ve iş kayıtlarında rastlanan parola ve anahtarları dosyalara, commit’lere ya da pull request’lere kopyalamamaları söylenmiştir; müşterinin kendi ekibi inceler ve birleştirir',
         },
       },
       {
         result: { en: 'A push with failing tests is stopped before a pull request exists', tr: 'Testi başarısız bir push, pull request açılmadan durduruluyor' },
         how: {
-          en: 'Changed Java lines are formatted at commit; the whole test suite runs before every push',
-          tr: 'Commit sırasında değişen Java satırları biçimlendirilir; her push öncesi tüm test paketi çalışır',
+          en: 'Changed Java lines are formatted at commit; a hook runs the test suite before each push and blocks it when a test fails',
+          tr: 'Commit sırasında değişen Java satırları biçimlendirilir; bir hook her push öncesi test paketini çalıştırır ve test başarısız olursa push’u engeller',
         },
       },
       {
-        result: { en: 'The assistant knows each part of the code', tr: 'Yapay zekâ asistanı kodun her bölümünü tanıyor' },
+        result: { en: 'The assistant gets written guidance for each main part of the code', tr: 'Yapay zekâ asistanı, kodun her ana bölümü için yazılı yönerge alıyor' },
         how: {
-          en: 'One long instruction file became a short root file plus one per module, loaded when that module is touched; database rules moved to the module that owns them',
-          tr: 'Tek uzun yönerge dosyası, kısa bir kök dosyaya ve modül başına bir dosyaya bölündü; ilgili modüle dokunulduğunda yüklenir; veritabanı kuralları sahibi olan modüle taşındı',
+          en: 'One long instruction file became a short root file plus one per main module, loaded when that module is touched; database rules moved to the module that owns them',
+          tr: 'Tek uzun yönerge dosyası, kısa bir kök dosyaya ve ana modül başına bir dosyaya bölündü; ilgili modüle dokunulduğunda yüklenir; veritabanı kuralları sahibi olan modüle taşındı',
         },
       },
     ],
@@ -86,13 +86,9 @@ export const work = [
       en: 'From a legacy EJB application to fast, Azure-ready microservices',
       tr: 'Eski bir EJB uygulamasından hızlı, Azure’a hazır mikroservislere',
     },
-    start: {
-      en: 'Weking, the planning and workflow automation platform for field service, ran as a single legacy EJB application.',
-      tr: 'Saha servisi için planlama ve iş akışı otomasyonu platformu Weking, tek bir eski EJB uygulaması olarak çalışıyordu.',
-    },
     summary: {
-      en: 'Analysis, development, DevOps, system administration and scrum.',
-      tr: 'Analiz, geliştirme, DevOps, sistem yönetimi ve scrum.',
+      en: 'Weking, the planning and workflow automation platform for field service. Analysis, development, DevOps, system administration and scrum.',
+      tr: 'Saha servisi için planlama ve iş akışı otomasyonu platformu Weking. Analiz, geliştirme, DevOps, sistem yönetimi ve scrum.',
     },
     outcomes: [
       {

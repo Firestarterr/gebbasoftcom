@@ -510,12 +510,14 @@ export const renderQr = (lang = 'en', className = 'qr') => qrSvg(renderVcard({ c
  */
 export function renderLlms() {
   const en = (value) => (typeof value === 'string' ? value : value.en);
+  // Like the page: only the case study (the first project with results) shows where it started and what we took on.
+  const featured = work.find((item) => item.outcomes.length);
   const project = (item) => [
     `#### ${en(item.client)}: ${en(item.headline)}`,
     '',
     `${en(item.industry)}${item.partner ? `, ${ui.via.en.replace('{partner}', item.partner)}` : ''}${item.ourPartner ? `, ${ui.partnerBadge.en}` : ''}`,
-    ...(item.start ? ['', `${ui.startedWith.en}: ${en(item.start)}`] : []),
-    ...(item.summary ? ['', `${item.start ? `${ui.ourPart.en}: ` : ''}${en(item.summary)}`] : []),
+    ...(item === featured && item.start ? ['', `${ui.startedWith.en}: ${en(item.start)}`] : []),
+    ...(item.summary ? ['', `${item === featured && item.start ? `${ui.ourPart.en}: ` : ''}${en(item.summary)}`] : []),
     '',
     ...item.outcomes.map((o) => `- ${en(o.result)}. ${en(o.how)}.`),
     '',

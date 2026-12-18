@@ -164,6 +164,12 @@ test('the AI-readiness case study leads the work, with a single partner badge (o
   assert.equal(second.id, 'borusan-cat', 'the modernisation stays, as the second card');
   assert.ok(!second.ourPartner, 'one partner badge per client');
   assert.equal(stats[0].work, 'borusan-cat-ai-readiness', 'the first tile of the strip is the AI result');
+  // The claims stay within what the tooling does (final review, 2026-12-18): a thin ticket first goes through the refine step,
+  // every pull request is not covered (only the ones the commands open), the push hook is per clone, guidance exists per main module.
+  assert.doesNotMatch(first.headline.en, /thin/i, 'the headline does not say a thin ticket goes straight through');
+  assert.doesNotMatch(first.headline.tr, /\bince\b/i, 'same in Turkish');
+  const claims = first.outcomes.map((o) => `${o.result.en} ${o.how.en}`).join(' ');
+  assert.doesNotMatch(claims, /every pull request|before every push|knows each part|are never copied/i, 'no overstated claim about the tooling');
   for (const page of pages) {
     const html = read(page);
     assert.ok(html.indexOf('id="borusan-cat-ai-readiness"') < html.indexOf('id="borusan-cat"'), `${page}: the AI case study comes first`);
@@ -193,6 +199,13 @@ test('no tracked file holds a private term from notes.local.mjs (tracker host, k
   privateTerms.forEach((term, i) => {
     for (const file of tracked) assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), new RegExp(term, 'i'), `${file}: holds private term #${i + 1}`);
   });
+});
+
+test('llms.txt shows a "where it started" line only for the case study, as the page does', () => {
+  const text = read('llms.txt');
+  assert.equal((text.match(/^Where it started: /gm) ?? []).length, 1, 'one start line, for the case study');
+  assert.equal((text.match(/^What we took on: /gm) ?? []).length, 1, 'one "what we took on" label, for the case study');
+  for (const page of pages) assert.equal((read(page).match(/<h4>(Where it started|Başlangıç noktası)<\/h4>/g) ?? []).length, 1, `${page}: one start block`);
 });
 
 test('llms.txt follows the format and carries the page content', () => {
