@@ -273,13 +273,15 @@ a.logo-tile:hover { border-color: var(--accent); }
 .fig .stage { margin-top: calc(-1 * var(--space-xl)); margin-bottom: calc(-1 * var(--space-lg)); }
 .stage { width: 100%; max-width: 400px; margin-inline: auto; aspect-ratio: 5 / 4; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .stage svg { display: block; width: 100%; height: 100%; }
-.fig[data-figure="split"] .stage { cursor: ew-resize; }
+.fig[data-figure="split"] .stage, .fig[data-figure="flow"] .stage { cursor: ew-resize; }
 .stage path { fill: var(--surface); stroke: var(--fig-sil); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: stroke var(--dur-long) var(--ease-out); }
 .stage path.nf { fill: none; }
 .stage path.lo { stroke: var(--fig-lo); }
 .stage path.hi { stroke: var(--fig-hi); stroke-width: 1.6; }
 .stage path.dash { stroke-dasharray: 2 4; }
 .fig figcaption { color: var(--muted); font-size: var(--text-sm); text-align: center; }
+/* The workbench line is wide and flat: the empty bands above and below it in the frame are pulled back further. */
+.fig[data-figure="flow"] .stage { margin-top: -4.5rem; margin-bottom: -4rem; }
 /* In an opened card the drawing sits above the results, not beside a headline: keep its caption off the first result. */
 .case:not(.featured) .fig { margin-bottom: var(--space-md); }
 .case:not(.featured) .fig .stage { margin-bottom: 0; }
@@ -443,6 +445,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   .case.featured { padding: var(--space-md); }
   .stage { max-width: 260px; }
   .fig .stage { margin-top: calc(-1 * var(--space-lg)); margin-bottom: calc(-1 * var(--space-md)); }
+  .fig[data-figure="flow"] .stage { margin-top: -3rem; margin-bottom: -2.5rem; }
   .featured .results { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .featured .stack { display: none; }
   .services { grid-template-columns: minmax(0, 1fr); }

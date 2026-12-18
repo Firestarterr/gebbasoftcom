@@ -1,4 +1,4 @@
-// The two line figures. The build draws the still picture with the same code the page runs.
+// The line figures. The build draws the still picture with the same code the page runs.
 // Sources are in figures/: kernel.js is the Hairline engine (vendored, MIT), the others are ours.
 
 import { readFileSync } from 'node:fs';
@@ -8,8 +8,8 @@ const read = (name) => readFileSync(new URL(`figures/${name}`, import.meta.url),
 /** Comment blocks and comment-only lines stay in the source, not in every visitor's page. */
 const strip = (code) => code.replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, '').replace(/^\s*\/\/.*$/gm, '').replace(/\n{2,}/g, '\n');
 
-const MADE = { split: 'splitFigure', bee: 'beeFigure' };
-const sources = [read('kernel.js'), read('split.js'), read('bee.js')];
+const MADE = { split: 'splitFigure', flow: 'flowFigure', bee: 'beeFigure' };
+const sources = [read('kernel.js'), read('split.js'), read('flow.js'), read('bee.js')];
 
 /** Adds or updates the paths of a figure's svg. */
 const MOUNT = `function paintFigure(svg, list) {

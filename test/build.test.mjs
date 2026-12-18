@@ -196,6 +196,23 @@ test('nothing from the client\u2019s internals reaches the page (ticket numbers,
   }
 });
 
+test('the AI case study carries a flow figure of its four stations, beside its headline (owner, 2026-12-18)', () => {
+  const [first] = work.filter((item) => item.outcomes.length);
+  assert.equal(first.figure?.kind, 'flow', 'the first project has a flow figure');
+  assert.equal(first.figure.parts.length, 4, 'four stations: ticket, implement, test, pull request');
+  const stations = { 'index.html': ['Ticket', 'Implement', 'Test', 'Pull request'], 'tr/index.html': ['İş kaydı', 'Geliştirme', 'Test', 'Pull request'] };
+  for (const page of pages) {
+    const html = read(page);
+    assert.equal((html.match(/data-figure="flow"/g) ?? []).length, 1, `${page}: exactly one flow figure`);
+    const lead = html.match(/<article class="case featured" id="borusan-cat-ai-readiness">[\s\S]*?<div class="changed">/)?.[0] ?? '';
+    const figure = lead.match(/<figure class="fig" data-figure="flow"[\s\S]*?<\/figure>/)?.[0] ?? '';
+    assert.ok(figure, `${page}: the figure sits in the case study's lead, beside the headline`);
+    for (const name of stations[page]) assert.ok(figure.includes(name), `${page}: the figure names the station "${name}"`);
+    assert.ok((figure.match(/<path /g) ?? []).length >= 30, `${page}: the still picture is drawn without scripting`);
+    assert.doesNotMatch(figure, /<text|<tspan/, `${page}: no words inside the drawing`);
+  }
+});
+
 test('no tracked file holds a private term from notes.local.mjs (tracker host, key files, colleagues)', () => {
   if (!privateTerms.length) return; // the list lives only on the owner's machine
   const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root }).toString().split('\0').filter((file) => /\.(mjs|js|md|css|json|ya?ml|html|txt|xml|svg)$/.test(file));

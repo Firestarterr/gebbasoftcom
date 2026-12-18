@@ -76,6 +76,21 @@ export const work = [
         },
       },
     ],
+    // The line drawing beside the headline (src/figures/flow.js): a workbench line, one station per step, in its order.
+    figure: {
+      kind: 'flow',
+      alt: {
+        en: 'Line drawing of a workbench line with four stations: a pile of tickets, a press, a test arch with a lamp, and an outlet where the piece is joined to the main line',
+        tr: 'Dört istasyonlu bir iş bandının çizimi: bir iş kaydı yığını, bir pres, lambalı bir test kemeri ve parçanın ana hatta eklendiği bir çıkış',
+      },
+      rest: { en: 'From ticket to tested pull request', tr: 'İş kaydından test edilmiş pull request’e' },
+      parts: [
+        { en: 'Ticket', tr: 'İş kaydı' },
+        { en: 'Implement', tr: 'Geliştirme' },
+        { en: 'Test', tr: 'Test' },
+        { en: 'Pull request', tr: 'Pull request' },
+      ],
+    },
     tags: ['Claude Code', 'Git hooks', 'Java 21'],
   },
   {

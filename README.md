@@ -52,8 +52,10 @@ add a client to `industries` in `content/site.mjs` (`work` is the project id; `l
 ```
 
 A project may also take a `figure`, a line drawing: beside the headline on the case study, inside the opened card on any
-other project. `kind` names the drawing (only `split`, one application into four services, exists), `alt` describes it,
-`shut` and `rest` are its captions closed and at rest, and `parts` names the four services. All but `kind` need `en` and `tr`.
+other project. `kind` names the drawing: `split` (one application into four services) or `flow` (a workbench line with four
+stations, one per step). `alt` describes it, `rest` is its caption at rest, `shut` the caption of `split` when it is one
+application (`flow` has none), and `parts` names the four services or the four stations, which the caption shows under the
+pointer. All but `kind` need `en` and `tr`. Each drawing is a script in `src/figures/`, registered in `src/figures.mjs`.
 
 ## Publishing (GitHub Pages)
 

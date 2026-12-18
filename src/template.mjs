@@ -126,7 +126,7 @@ const stack = (item) => `<p class="stack">${item.tags.map(esc).join(', ')}</p>`;
 
 /** A line drawing that shows a project's result; the page's script makes it answer the pointer. */
 function caseFigure({ kind, alt, shut, rest, parts }, t, lang) {
-  return `<figure class="fig" data-figure="${esc(kind)}" data-shut="${t(shut)}" data-rest="${t(rest)}" data-parts="${esc(JSON.stringify(parts.map((part) => part[lang])))}">
+  return `<figure class="fig" data-figure="${esc(kind)}" data-shut="${shut ? t(shut) : ''}" data-rest="${t(rest)}" data-parts="${esc(JSON.stringify(parts.map((part) => part[lang])))}">
       <div class="stage" data-stage role="img" aria-label="${t(alt)}"><svg viewBox="0 0 400 320" aria-hidden="true">${stillPaths(kind)}</svg></div>
       <figcaption data-read>${t(rest)}</figcaption>
     </figure>`;
