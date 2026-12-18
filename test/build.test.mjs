@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
-import { services } from '../content/site.mjs';
+import { services, stats } from '../content/site.mjs';
 import { work } from '../content/work.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -152,6 +152,28 @@ test('Borusan CAT is shown as a partner in Industries too', () => {
 test('Borusan CAT is shown as a partner, in both languages', () => {
   assert.match(read('index.html'), /class="badge">Our partner<\/span>/, 'English partner badge');
   assert.match(read('tr/index.html'), /class="badge">İş ortağımız<\/span>/, 'Turkish partner badge');
+});
+
+test('the AI-readiness case study leads the work, with a single partner badge (owner, 2026-12-18)', () => {
+  const [first, second] = work.filter((item) => item.outcomes.length);
+  assert.equal(first.id, 'borusan-cat-ai-readiness');
+  assert.equal(first.ourPartner, true);
+  assert.ok(first.start, 'a case study says where it started');
+  assert.ok(first.outcomes.length >= 5, 'a case study has results behind the first four');
+  assert.equal(second.id, 'borusan-cat', 'the modernisation stays, as the second card');
+  assert.ok(!second.ourPartner, 'one partner badge per client');
+  assert.equal(stats[0].work, 'borusan-cat-ai-readiness', 'the first tile of the strip is the AI result');
+  for (const page of pages) {
+    const html = read(page);
+    assert.ok(html.indexOf('id="borusan-cat-ai-readiness"') < html.indexOf('id="borusan-cat"'), `${page}: the AI case study comes first`);
+    assert.equal((html.match(/class="badge">/g) ?? []).length, 1, `${page}: one partner badge on the cards`);
+  }
+});
+
+test('nothing from the client\u2019s internals reaches the page (tracker address, ticket numbers, VPN, key files, colleagues)', () => {
+  for (const page of [...pages, 'llms.txt']) {
+    assert.doesNotMatch(read(page), /WEK-\d+|\bVPN\b/i, `${page}: client-internal detail`);
+  }
 });
 
 test('llms.txt follows the format and carries the page content', () => {

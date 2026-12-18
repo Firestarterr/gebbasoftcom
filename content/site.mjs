@@ -134,6 +134,15 @@ export const engagement = [
 // No technology names or versions: this is still the first screen. `work` links to the project.
 export const stats = [
   {
+    value: { en: 'Ticket → PR', tr: 'Kayıt → PR' },
+    label: {
+      en: 'one guided run builds a ticket test-first and opens the pull requests; a person reviews and merges',
+      tr: 'tek yönlendirmeli çalıştırma bir iş kaydını önce testi yazarak geliştirir ve pull request’leri açar; inceleme ve birleştirme bir kişiye aittir',
+    },
+    client: 'Borusan CAT',
+    work: 'borusan-cat-ai-readiness',
+  },
+  {
     value: { en: 'Faster', tr: 'Daha hızlı' },
     label: { en: 'performance analysis and go-live preparations on a quality management product', tr: 'kalite yönetimi ürününde performans analizi ve canlıya alma hazırlıkları' },
     client: 'MasterControl',
@@ -142,12 +151,6 @@ export const stats = [
   {
     value: { en: '50 s → 1 s', tr: '50 sn → 1 sn' },
     label: { en: 'for document generation, after database indexes and paged queries', tr: 'belge üretiminde; veritabanı indeksleri ve sayfalı sorgular sonrası' },
-    client: 'Borusan CAT',
-    work: 'borusan-cat',
-  },
-  {
-    value: { en: '1 → 4', tr: '1 → 4' },
-    label: { en: 'one legacy application became four microservices', tr: 'tek bir eski uygulama dört mikroservise dönüştü' },
     client: 'Borusan CAT',
     work: 'borusan-cat',
   },
@@ -221,7 +224,7 @@ export const services = [
 // `work` is a project id from work.mjs, linked only when that project has a card;
 // `partner: true` adds an "Our partner" label under the logo.
 export const industries = [
-  { name: { en: 'Heavy equipment', tr: 'İş makineleri' }, clients: [{ name: 'Borusan CAT', logo: 'borusan-cat.svg', work: 'borusan-cat', partner: true }] },
+  { name: { en: 'Heavy equipment', tr: 'İş makineleri' }, clients: [{ name: 'Borusan CAT', logo: 'borusan-cat.svg', work: 'borusan-cat-ai-readiness', partner: true }] },
   {
     name: { en: 'Telecom', tr: 'Telekom' },
     clients: [

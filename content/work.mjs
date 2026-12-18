@@ -14,9 +14,73 @@
 
 export const work = [
   {
-    id: 'borusan-cat',
+    // The case study: AI readiness is the primary offer (owner, 2026-12-18). Told in general terms on purpose:
+    // no tracker address, ticket numbers, environment names, test-database or colleague details.
+    id: 'borusan-cat-ai-readiness',
     client: 'Borusan CAT',
     ourPartner: true,
+    industry: { en: 'Heavy equipment, 11 countries on 3 continents', tr: 'İş makineleri, 3 kıtada 11 ülke' },
+    headline: {
+      en: 'From a thin ticket to tested pull requests in one guided run',
+      tr: 'İnce bir iş kaydından, tek yönlendirmeli çalıştırmada test edilmiş pull request’lere',
+    },
+    start: {
+      en: 'Each change went from a ticket through branching, building, testing and review by hand, in a large multi-module backend worked on by several developers.',
+      tr: 'Her değişiklik; iş kaydından dal açmaya, geliştirmeye, teste ve incelemeye kadar elle ilerliyordu; bu, birden çok geliştiricinin çalıştığı büyük, çok modüllü bir arka uçtu.',
+    },
+    summary: {
+      en: 'Designed and built the AI-assisted route from idea to reviewed pull request, with the guidance and checks around it.',
+      tr: 'Fikirden incelenmiş pull request’e giden yapay zekâ destekli yolu ve çevresindeki yönergeleri ve kontrolleri tasarladık ve kurduk.',
+    },
+    outcomes: [
+      {
+        result: { en: 'A ticket becomes tested pull requests in one guided run', tr: 'Bir iş kaydı, tek yönlendirmeli çalıştırmada test edilmiş pull request’lere dönüşüyor' },
+        how: {
+          en: 'A command reads the ticket and its comments, branches from the right base, builds test-first, reviews the result and opens the pull requests; the person answers one interview and reviews the outcome',
+          tr: 'Bir komut iş kaydını ve yorumlarını okur, doğru dalı açar, önce testi yazarak geliştirir, sonucu gözden geçirir ve pull request’leri açar; kişi tek bir görüşmeyi yanıtlar ve sonucu inceler',
+        },
+      },
+      {
+        result: { en: 'An idea or a thin ticket becomes one a developer can build', tr: 'Bir fikir ya da ince bir iş kaydı, geliştiricinin hemen yapabileceği bir kayda dönüşüyor' },
+        how: {
+          en: 'A command checks each claim against the code, a test database and related tickets, asks the person only what no source can answer, then writes the ticket itself',
+          tr: 'Bir komut her iddiayı kod, test veritabanı ve ilgili kayıtlarla doğrular, kişiye yalnızca hiçbir kaynağın yanıtlayamadığını sorar, ardından kaydı kendisi yazar',
+        },
+      },
+      {
+        result: { en: 'Every pull request says what still needs testing, and the testing comes with proof', tr: 'Her pull request neyin hâlâ test edilmesi gerektiğini söylüyor; test kanıtıyla birlikte yapılıyor' },
+        how: {
+          en: 'Each pull request lists what still has to be tested, and a test command runs the change and posts screenshots and results on the pull requests and the ticket',
+          tr: 'Her pull request hâlâ test edilmesi gerekenleri listeler; bir test komutu değişikliği çalıştırır ve ekran görüntülerini ve sonuçları pull request’lere ve iş kaydına yazar',
+        },
+      },
+      {
+        result: { en: 'People stay in control', tr: 'İnsan kontrolü elde kalıyor' },
+        how: {
+          en: 'The commands never merge; the client’s own team reviews and merges. Passwords and tokens found in tickets are never copied into files, commits or pull requests',
+          tr: 'Komutlar hiçbir şeyi birleştirmez; müşterinin kendi ekibi inceler ve birleştirir. İş kayıtlarında rastlanan parolalar ve anahtarlar dosyalara, commit’lere ya da pull request’lere kopyalanmaz',
+        },
+      },
+      {
+        result: { en: 'A push with failing tests is stopped before a pull request exists', tr: 'Testi başarısız bir push, pull request açılmadan durduruluyor' },
+        how: {
+          en: 'Changed Java lines are formatted at commit; the whole test suite runs before every push',
+          tr: 'Commit sırasında değişen Java satırları biçimlendirilir; her push öncesi tüm test paketi çalışır',
+        },
+      },
+      {
+        result: { en: 'The assistant knows each part of the code', tr: 'Yapay zekâ asistanı kodun her bölümünü tanıyor' },
+        how: {
+          en: 'One long instruction file became a short root file plus one per module, loaded when that module is touched; database rules moved to the module that owns them',
+          tr: 'Tek uzun yönerge dosyası, kısa bir kök dosyaya ve modül başına bir dosyaya bölündü; ilgili modüle dokunulduğunda yüklenir; veritabanı kuralları sahibi olan modüle taşındı',
+        },
+      },
+    ],
+    tags: ['Claude Code', 'Git hooks', 'Java 21'],
+  },
+  {
+    id: 'borusan-cat',
+    client: 'Borusan CAT',
     industry: { en: 'Heavy equipment, 11 countries on 3 continents', tr: 'İş makineleri, 3 kıtada 11 ülke' },
     headline: {
       en: 'From a legacy EJB application to fast, Azure-ready microservices',
