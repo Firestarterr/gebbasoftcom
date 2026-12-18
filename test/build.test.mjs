@@ -13,7 +13,8 @@ const dist = join(root, 'dist');
 const pages = ['index.html', 'tr/index.html'];
 const read = (page) => readFileSync(join(dist, page), 'utf8');
 // Private notes exist only on the owner's machine (git-ignored); the check is skipped where they do not.
-const { notes = {} } = await import('../notes.local.mjs').catch(() => ({}));
+// `privateTerms` (also there) lists things that must never reach the site or a tracked file; the terms stay out of this repo.
+const { notes = {}, privateTerms = [] } = await import('../notes.local.mjs').catch(() => ({}));
 
 before(() => execFileSync(process.execPath, [join(root, 'build.mjs')]));
 
@@ -179,10 +180,19 @@ test('the four-services line figure stays, inside the modernisation card (owner,
   }
 });
 
-test('nothing from the client\u2019s internals reaches the page (tracker address, ticket numbers, VPN, key files, colleagues)', () => {
+test('nothing from the client\u2019s internals reaches the page (ticket numbers, VPN, and every private term)', () => {
   for (const page of [...pages, 'llms.txt']) {
     assert.doesNotMatch(read(page), /WEK-\d+|\bVPN\b/i, `${page}: client-internal detail`);
+    privateTerms.forEach((term, i) => assert.doesNotMatch(read(page), new RegExp(term, 'i'), `${page}: private term #${i + 1}`));
   }
+});
+
+test('no tracked file holds a private term from notes.local.mjs (tracker host, key files, colleagues)', () => {
+  if (!privateTerms.length) return; // the list lives only on the owner's machine
+  const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root }).toString().split('\0').filter((file) => /\.(mjs|js|md|css|json|ya?ml|html|txt|xml|svg)$/.test(file));
+  privateTerms.forEach((term, i) => {
+    for (const file of tracked) assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), new RegExp(term, 'i'), `${file}: holds private term #${i + 1}`);
+  });
 });
 
 test('llms.txt follows the format and carries the page content', () => {
