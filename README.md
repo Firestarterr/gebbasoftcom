@@ -51,9 +51,9 @@ add a client to `industries` in `content/site.mjs` (`work` is the project id; `l
 },
 ```
 
-The case study may also take a `figure`, a line drawing beside its headline: `kind` names the drawing (only `split`,
-one application into four services, exists), `alt` describes it, `shut` and `rest` are its captions closed and at rest,
-and `parts` names the four services. All but `kind` need `en` and `tr`.
+A project may also take a `figure`, a line drawing: beside the headline on the case study, inside the opened card on any
+other project. `kind` names the drawing (only `split`, one application into four services, exists), `alt` describes it,
+`shut` and `rest` are its captions closed and at rest, and `parts` names the four services. All but `kind` need `en` and `tr`.
 
 ## Publishing (GitHub Pages)
 
