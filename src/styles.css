@@ -280,6 +280,9 @@ a.logo-tile:hover { border-color: var(--accent); }
 .stage path.hi { stroke: var(--fig-hi); stroke-width: 1.6; }
 .stage path.dash { stroke-dasharray: 2 4; }
 .fig figcaption { color: var(--muted); font-size: var(--text-sm); text-align: center; }
+/* In an opened card the drawing sits above the results, not beside a headline: keep its caption off the first result. */
+.case:not(.featured) .fig { margin-bottom: var(--space-md); }
+.case:not(.featured) .fig .stage { margin-bottom: 0; }
 
 /* what client teams say */
 .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }

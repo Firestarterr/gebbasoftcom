@@ -164,6 +164,7 @@ ${caseTop(item, t, lang)}
   <p class="highlight">${t(shown.result)}</p>
   <details><summary>${t(ui.details)}</summary>
   ${item.summary ? `<p class="summary">${t(item.summary)}</p>` : ''}
+  ${item.figure ? caseFigure(item.figure, t, lang) : ''}
 ${resultList(item.outcomes, t)}
   ${stack(item)}
   </details>

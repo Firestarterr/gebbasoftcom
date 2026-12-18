@@ -170,6 +170,15 @@ test('the AI-readiness case study leads the work, with a single partner badge (o
   }
 });
 
+test('the four-services line figure stays, inside the modernisation card (owner, 2026-12-18)', () => {
+  for (const page of pages) {
+    const html = read(page);
+    assert.equal((html.match(/data-figure="split"/g) ?? []).length, 1, `${page}: exactly one four-services figure`);
+    const card = html.match(/<article class="case" id="borusan-cat">[\s\S]*?<\/article>/)?.[0] ?? '';
+    assert.match(card, /data-figure="split"/, `${page}: the figure sits in the Borusan CAT modernisation card`);
+  }
+});
+
 test('nothing from the client\u2019s internals reaches the page (tracker address, ticket numbers, VPN, key files, colleagues)', () => {
   for (const page of [...pages, 'llms.txt']) {
     assert.doesNotMatch(read(page), /WEK-\d+|\bVPN\b/i, `${page}: client-internal detail`);
