@@ -50,8 +50,8 @@ export const work = [
       {
         result: { en: 'Each pull request the commands open says what still needs testing, and the testing comes with proof', tr: 'Komutların açtığı her pull request neyin hâlâ test edilmesi gerektiğini söylüyor; test kanıtıyla birlikte yapılıyor' },
         how: {
-          en: 'Each pull request lists what still has to be tested, and a test command runs the change and posts screenshots and results on the pull requests and the ticket',
-          tr: 'Her pull request hâlâ test edilmesi gerekenleri listeler; bir test komutu değişikliği çalıştırır ve ekran görüntülerini ve sonuçları pull request’lere ve iş kaydına yazar',
+          en: 'Each pull request lists what still has to be tested; a test command then uses the change the way a person would, clicking through the screen in a real browser and making the same calls the phone app makes, and posts screenshots and results on the pull requests and the ticket',
+          tr: 'Her pull request hâlâ test edilmesi gerekenleri listeler; bir test komutu değişikliği ardından bir insanın yapacağı gibi kullanır: gerçek bir tarayıcıda ekranı tıklayarak gezer, mobil uygulamanın yaptığı çağrıların aynısını yapar ve ekran görüntülerini ve sonuçları pull request’lere ve iş kaydına yazar',
         },
       },
       {

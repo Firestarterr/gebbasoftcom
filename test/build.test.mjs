@@ -77,6 +77,9 @@ test('the first screen leads with AI readiness, then results, and names no techn
     const title = html.match(/<title>(.*?)<\/title>/s)[1];
     const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
     assert.ok(heading, `${page}: no headline`);
+    // Owner, 2026-12-18: the headline ends in "tested PR", and the lead says testing is done the way a person would do it.
+    assert.match(heading, page === 'index.html' ? /tested PR$/ : /test edilmiş PR’a$/, `${page}: the headline ends in "tested PR"`);
+    assert.match(hero, page === 'index.html' ? /the way a person would/ : /bir insanın yapacağı gibi/, `${page}: the lead says the testing is done the way a person would`);
     // AI readiness is the primary offer (owner, 2026-12-18, replacing the 2026-12-08 rule that kept AI out of these three).
     for (const text of [title, description, heading]) assert.match(text, page === 'index.html' ? /\bAI\b/ : /[Yy]apay [Zz]ek/, `${page}: AI readiness leads the title, description and headline`);
     assert.match(hero, /class="ready[" ]/, `${page}: no panel beside the headline`);

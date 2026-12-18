@@ -96,12 +96,13 @@ export const ui = {
 // No tool or product names on the first screen (a test checks this).
 export const hero = {
   title: {
-    en: 'AI transformation for your product - From ticket to PR',
-    tr: 'Ürününüz için yapay zekâ dönüşümü - İş kaydından PR’a',
+    // The no-break space before the dash keeps it at the end of a line, never at the start of the next.
+    en: 'AI transformation for your product\u00A0- From ticket to tested PR',
+    tr: 'Ürününüz için yapay zekâ dönüşümü\u00A0- İş kaydından test edilmiş PR’a',
   },
   lead: {
-    en: 'Gebbasoft is a software company. We get your team and codebase ready to work with AI: written guidance for the assistant, a guided route from ticket to tested pull request, and checks at commit and push. We also build and modernise business applications and fix the slow queries and services behind them.',
-    tr: 'Gebbasoft bir yazılım şirketidir. Ekibinizi ve kod tabanınızı yapay zekâyla çalışmaya hazırlarız: yapay zekâ asistanı için yazılı yönergeler, iş kaydından test edilmiş pull request’e yönlendirmeli bir yol ve commit ile push aşamasında kontroller. Ayrıca iş uygulamaları geliştirir, modernleştirir ve arkalarındaki yavaş sorgu ve servisleri düzeltiriz.',
+    en: 'Gebbasoft is a software company. We get your team and codebase ready to work with AI: written guidance for the assistant, a guided route from ticket to tested pull request, testing done the way a person would do it, and checks at commit and push. We also build and modernise business applications and fix the slow queries and services behind them.',
+    tr: 'Gebbasoft bir yazılım şirketidir. Ekibinizi ve kod tabanınızı yapay zekâyla çalışmaya hazırlarız: yapay zekâ asistanı için yazılı yönergeler, iş kaydından test edilmiş pull request’e yönlendirmeli bir yol, bir insanın yapacağı gibi yapılan test ve commit ile push aşamasında kontroller. Ayrıca iş uygulamaları geliştirir, modernleştirir ve arkalarındaki yavaş sorgu ve servisleri düzeltiriz.',
   },
   primaryCta: { en: 'Tell us the problem', tr: 'Sorununuzu anlatın' },
   secondaryCta: { en: 'See our work', tr: 'Çalışmalarımızı görün' },
@@ -171,8 +172,8 @@ export const services = [
     featured: true,
     title: { en: 'AI readiness', tr: 'Yapay zekâ hazırlığı' },
     text: {
-      en: 'We prepare your code and way of working for AI-assisted engineering: written guidance for the assistant per module, a guided route from ticket to tested pull request, and checks at commit and push. A person reviews every change, and we teach your team to work this way.',
-      tr: 'Kodunuzu ve çalışma biçiminizi yapay zekâ destekli mühendisliğe hazırlarız: modül başına yazılı yönergeler, iş kaydından test edilmiş pull request’e yönlendirmeli bir yol ve commit ile push aşamasında kontroller. Her değişikliği bir kişi inceler; ekibinize de bu şekilde çalışmayı öğretiriz.',
+      en: 'We prepare your code and way of working for AI-assisted engineering: written guidance for the assistant per module, a guided route from ticket to tested pull request, testing done the way a person would do it, and checks at commit and push. A person reviews every change, and we teach your team to work this way.',
+      tr: 'Kodunuzu ve çalışma biçiminizi yapay zekâ destekli mühendisliğe hazırlarız: modül başına yazılı yönergeler, iş kaydından test edilmiş pull request’e yönlendirmeli bir yol, bir insanın yapacağı gibi yapılan test ve commit ile push aşamasında kontroller. Her değişikliği bir kişi inceler; ekibinize de bu şekilde çalışmayı öğretiriz.',
     },
   },
   {
